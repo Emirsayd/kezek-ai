@@ -24,6 +24,8 @@
       if (!el.hasAttribute("data-aria-ru")) el.setAttribute("data-aria-ru", el.getAttribute("aria-label"));
       el.setAttribute("aria-label", el.getAttribute(lang === "kk" ? "data-aria-kk" : "data-aria-ru"));
     });
+    // сообщаем анимациям (assets/motion.js), что язык сменился
+    document.dispatchEvent(new CustomEvent("kezek:lang", { detail: lang }));
   }
 
   var saved = null;
