@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://emirsayd.github.io/kezek-ai/sitemap.xml

@@ -366,3 +366,6 @@ input[type=range]:focus-visible{outline:3px solid var(--plum);outline-offset:2px
 .faq details.closing summary svg{rotate:0deg;background:var(--blush)}
 .pause[hidden]{display:none}
 html:not(.motion-ready) .cap-loop{display:none}
+
+/* Телефон: живая сцена сразу под кнопками, текст ниже */
+@media(max-width:959px){.hero{padding-top:28px}.hero-grid{gap:24px}.hero-copy{display:contents}.hero h1{order:1}.hero .btn-row{order:2;margin-top:0}.hero .scene{order:3}.hero .lead{order:4}.hero .facts{order:5}}
