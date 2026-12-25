@@ -1,0 +1,195 @@
+/* Kezek AI — страница демо. Токены и правила: ../DESIGN.md, общие стили: ../assets/site.css */
+
+/* до запуска появления прячем то, что появится (снимается в demo.js или через 2.5 с) */
+.dm-pre .dm-intro,.dm-pre .dm-controls,.dm-pre .dm-stage{visibility:hidden}
+
+/* ───────── первый экран ───────── */
+.dm-hero{padding:36px 0 56px}
+@media(min-width:960px){.dm-hero{padding:40px 0 80px}}
+.dm-intro{display:grid;gap:20px}
+@media(min-width:960px){.dm-intro{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end}}
+.dm-hero h1{font-size:clamp(36px,4.6vw,60px);max-width:14ch}
+html[lang="kk"] .dm-hero h1{font-size:clamp(32px,4vw,52px);max-width:16ch}
+@media(min-width:960px){.dm-hero h1,html[lang="kk"] .dm-hero h1{max-width:18ch}}
+.dm-how{display:grid;gap:10px;counter-reset:none}
+.dm-how li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45;color:var(--soft-dark)}
+.dm-n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:10px 10px 10px 3px;background:var(--pink);color:var(--plum);font-weight:700;font-size:14px;font-variation-settings:"SHRP" 100}
+
+/* выбор бизнеса и мессенджера */
+.dm-controls{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-top:28px}
+.dm-pick{display:grid;gap:8px;min-width:0}
+.dm-label{font-size:14px;font-weight:600;color:var(--soft-dark)}
+.dm-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.dm-tabs button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-dark);background:transparent;color:var(--white);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s;touch-action:manipulation}
+.dm-tabs button:hover{border-color:rgba(255,255,255,.5)}
+.dm-tabs button[aria-pressed="true"]{background:var(--white);border-color:var(--white);color:var(--plum)}
+.dm-tabs button.dm-add{border-style:dashed}
+.dm-seg{display:inline-flex;padding:3px;border:1px solid var(--line-dark);border-radius:999px}
+.dm-seg button{font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--soft-dark);cursor:pointer;transition:background-color .25s,color .25s}
+.dm-seg button:hover{color:var(--white)}
+.dm-seg button[aria-pressed="true"]{background:var(--white);color:var(--plum)}
+@media(max-width:479px){.dm-seg{display:flex}.dm-seg button{flex:1;padding:0 8px}.dm-pick-skin{width:100%}}
+
+/* свой бизнес */
+.dm-custom{display:grid;gap:14px;margin-top:20px;padding:22px;border:1px solid var(--line-dark);border-radius:var(--r);background:rgba(255,255,255,.05);max-width:760px}
+.dm-custom[hidden]{display:none}
+.dm-custom-t{font-size:18px;font-weight:650}
+.dm-row2{display:grid;gap:14px}
+@media(min-width:640px){.dm-row2{grid-template-columns:1fr 1fr}}
+.dm-custom label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--soft-dark)}
+.dm-custom input,.dm-custom textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:0;border-radius:var(--r-sm);background:var(--white);color:var(--plum)}
+.dm-custom textarea{min-height:120px;resize:vertical}
+.dm-custom input::placeholder,.dm-custom textarea::placeholder{color:#8a5a7c}
+.dm-custom .btn{justify-self:start}
+
+/* клиент / владелец на телефоне */
+.dm-switch{display:flex;gap:0;margin-top:24px;padding:4px;border:1px solid var(--line-dark);border-radius:999px}
+.dm-switch button{position:relative;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:650;font-size:15px;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--soft-dark);cursor:pointer;transition:background-color .25s,color .25s}
+.dm-switch button[aria-pressed="true"]{background:var(--white);color:var(--plum)}
+.dm-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--pink);color:var(--plum);font-style:normal;font-size:12px;font-weight:700}
+.dm-badge[hidden]{display:none}
+@media(min-width:960px){.dm-switch{display:none}}
+
+/* сцена: два телефона */
+.dm-stage{--ph-h:clamp(520px,76svh,660px);display:grid;gap:20px;margin-top:20px}
+@media(max-width:959px){
+  .dm-stage[data-view="client"] .dm-panel-owner,.dm-stage[data-view="owner"] .dm-panel-client{display:none}
+  .dm-cap{display:none}
+}
+@media(min-width:960px){
+  .dm-stage{--ph-h:clamp(540px,calc(100svh - 300px),680px);grid-template-columns:minmax(0,380px) 120px minmax(0,380px);justify-content:center;gap:0;margin-top:28px}
+}
+.dm-panel{min-width:0}
+.dm-cap{margin:0 0 12px 6px;font-size:14px;font-weight:600;color:var(--soft-dark)}
+.dm-phone{position:relative;display:flex;flex-direction:column;width:100%;max-width:420px;margin:0 auto;height:var(--ph-h);border:8px solid #2a011c;border-radius:40px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),var(--shadow);font-variation-settings:"SHRP" 0}
+
+/* провод между телефонами */
+.dm-wire{position:relative;align-self:center;height:60px;display:grid;place-items:center;margin-top:32px}
+.dm-wire-line{position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.32) 0 6px,transparent 6px 12px)}
+.dm-pulse{position:absolute;left:8px;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 6px rgba(254,123,140,.25);opacity:0}
+.dm-wire small{position:absolute;top:calc(50% + 12px);display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--soft-dark)}
+.dm-wire small svg{width:14px;height:14px}
+@media(max-width:959px){.dm-wire{display:none}}
+
+/* ───────── чат клиента (скины) ───────── */
+.dm-chat{--hd:#075E54;--hdt:#fff;--acc:#075E54;--chat:#EFE7DE;--bot:#fff;--me:#D9FDD3;--me-t:#14240f;--t:#1b1a1f;--meta:#4f6b5a;background:var(--chat);color:var(--t)}
+.dm-chat[data-skin="ig"]{--hd:#fff;--hdt:#111;--acc:#6A2FD0;--chat:#fff;--bot:#EFEFEF;--me:linear-gradient(135deg,#6A2FD0,#B81D88);--me-t:#fff;--meta:#5b5b5b}
+.dm-chat[data-skin="tg"]{--hd:#517DA2;--hdt:#fff;--acc:#2B7BD3;--chat:#CFDDE8;--bot:#fff;--me:#EFFDDE;--me-t:#17212b;--meta:#4a7a3d}
+.dm-head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px;background:var(--hd);color:var(--hdt);border-bottom:1px solid rgba(0,0,0,.08)}
+.dm-ava{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);color:var(--plum);font-weight:700;font-size:14px}
+.dm-chat[data-skin="ig"] .dm-ava{box-shadow:0 0 0 2px #fff,0 0 0 4px #D6249F}
+.dm-who{flex:1;min-width:0}
+.dm-who b{display:block;font-size:16px;font-weight:650;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-state{display:grid;font-size:13px;line-height:1.3;opacity:.88}
+.dm-state>span{grid-area:1/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-st-typing{visibility:hidden}
+.dm-chat.is-typing .dm-st-typing{visibility:visible}
+.dm-chat.is-typing .dm-st-on{visibility:hidden}
+.dm-reset{flex:none;font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.9}
+.dm-reset:hover{opacity:1}
+.dm-chat .dm-head{--focus:currentColor}
+
+.dm-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:14px 12px}
+.dm-m{max-width:86%;padding:8px 12px 5px;font-size:15px;line-height:1.45;border-radius:18px 18px 18px 6px;background:var(--bot);color:var(--t);align-self:flex-start;box-shadow:0 1px 0 rgba(0,0,0,.08);overflow-wrap:anywhere}
+.dm-m .dm-x{white-space:pre-wrap}
+.dm-m .dm-meta{display:flex;justify-content:flex-end;align-items:center;gap:3px;margin-top:2px;font-size:11.5px;color:var(--meta);font-variant-numeric:tabular-nums}
+.dm-m .dm-meta svg{width:16px;height:16px}
+.dm-u{align-self:flex-end;background:var(--me);color:var(--me-t);border-radius:18px 18px 6px 18px}
+.dm-chat[data-skin="ig"] .dm-m{box-shadow:none}
+.dm-chat[data-skin="ig"] .dm-u .dm-meta{color:rgba(255,255,255,.85)}
+.dm-chat[data-skin="wa"] .dm-u .dm-meta svg{color:#1C8BC4}
+.dm-m.dm-good{box-shadow:inset 0 0 0 2px var(--mint)}
+.dm-typing{align-self:flex-start;display:flex;gap:5px;padding:12px 14px;border-radius:18px 18px 18px 6px;background:var(--bot)}
+.dm-typing i{width:7px;height:7px;border-radius:50%;background:#8a7a86;animation:dot 1s infinite var(--ease-out)}
+.dm-typing i:nth-child(2){animation-delay:.15s}.dm-typing i:nth-child(3){animation-delay:.3s}
+.dm-sys{align-self:center;display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;max-width:92%;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.82);color:var(--plum);font-size:12.5px;font-weight:600;text-align:center}
+.dm-chat[data-skin="ig"] .dm-sys{background:#f3f3f3}
+.dm-sys .tick{width:18px;height:18px}
+.dm-sys .tick svg{width:11px;height:11px}
+.dm-sys button{font:inherit;font-weight:700;color:var(--plum);background:none;border:0;padding:6px 2px;min-height:32px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(min-width:960px){.dm-sys button{display:none}}
+
+.dm-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 2px;scrollbar-width:none}
+.dm-chips::-webkit-scrollbar{display:none}
+.dm-chips:empty{display:none}
+.dm-chips button{flex:none;font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--acc);background:var(--bot);color:var(--t);cursor:pointer;touch-action:manipulation}
+.dm-chat[data-skin="ig"] .dm-chips button{background:#fff}
+.dm-chips button:hover{background:#fff}
+.dm-chat .dm-chips,.dm-chat .dm-form,.dm-chat .dm-log{--focus:var(--plum)}
+.dm-form{display:flex;gap:8px;padding:8px 10px 12px}
+.dm-form input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(0,0,0,.14);background:var(--bot);color:var(--t)}
+.dm-chat[data-skin="ig"] .dm-form input{background:#fff}
+.dm-form input::placeholder{color:#6f6670}
+.dm-form button{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.dm-form button svg{width:20px;height:20px}
+.dm-form button:disabled{opacity:.55;cursor:default}
+
+/* ───────── экран владельца ───────── */
+.dm-lock{background:var(--dusty);color:var(--white);--focus:var(--white)}
+.dm-lock-top{display:grid;justify-items:center;gap:2px;padding:26px 16px 14px}
+.dm-clock{font-size:60px;font-weight:700;line-height:1;letter-spacing:-.04em;font-variation-settings:"SHRP" 100;font-variant-numeric:tabular-nums}
+.dm-date{font-size:15px;color:var(--soft-dark)}
+.dm-date::first-letter{text-transform:uppercase}
+.dm-leads{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:6px 12px 16px}
+.dm-empty{display:grid;justify-items:center;gap:10px;margin-top:10px;padding:22px 18px;border:1.5px dashed rgba(255,255,255,.4);border-radius:var(--r);text-align:center;font-size:15px;line-height:1.5;color:var(--white)}
+.dm-empty svg{width:28px;height:28px;color:var(--pink)}
+.dm-lead{flex:none;background:var(--white);color:var(--plum);border-radius:20px;padding:12px 14px 14px;box-shadow:0 12px 30px -16px rgba(20,0,12,.6);transition:box-shadow .4s var(--ease-out)}
+.dm-lead.is-ok{box-shadow:0 0 0 3px var(--mint),0 12px 30px -16px rgba(20,0,12,.6)}
+.dm-lead.is-no{background:#f6eaf0}
+.dm-lead-top{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--dusty)}
+.dm-lead-top svg{width:16px;height:16px}
+.dm-lead-top time{margin-left:auto;font-variant-numeric:tabular-nums}
+.dm-lead h3{margin:6px 0 4px;font-size:16px;font-weight:700;font-variation-settings:"SHRP" 100}
+.dm-lead dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:14px;line-height:1.45}
+.dm-lead dt{color:var(--dusty)}
+.dm-lead dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.dm-lead blockquote{margin:0;font-size:14.5px;font-weight:600;line-height:1.45}
+.dm-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.dm-acts button{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:650;font-size:14px;min-height:44px;padding:0 10px;border:0;border-radius:999px;color:var(--plum);cursor:pointer;touch-action:manipulation;--focus:var(--plum)}
+.dm-acts svg{width:18px;height:18px;position:relative}
+.dm-acts span{position:relative}
+.dm-ok{background:var(--mint)}
+.dm-ok:hover{background:#95e0cf}
+.dm-no{background:var(--blush)}
+.dm-no:hover{background:#f8d3dc}
+.dm-ripple{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:rgba(255,255,255,.75);opacity:0;pointer-events:none}
+.dm-status{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:600;line-height:1.35}
+.dm-status .tick{width:24px;height:24px}
+.dm-status .tick svg{width:14px;height:14px}
+.dm-x-ico{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blush);color:var(--plum)}
+.dm-x-ico svg{width:13px;height:13px;stroke-width:2.4}
+.dm-status-q{color:var(--dusty);font-weight:500}
+
+/* полёт заявки */
+.dm-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0}
+.dm-dot{position:fixed;left:0;top:0;z-index:60;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 6px rgba(254,123,140,.3);pointer-events:none}
+
+.dm-fine{margin-top:24px;font-size:14px;line-height:1.5;color:var(--soft-dark);max-width:70ch}
+@media(min-width:960px){.dm-fine{text-align:center;margin-left:auto;margin-right:auto}}
+
+/* ───────── калькулятор потерь ───────── */
+.dm-loss{display:grid;gap:36px}
+@media(min-width:960px){.dm-loss{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:72px;align-items:start}}
+.dm-loss .sec-head{margin-bottom:28px}
+.dm-fields{display:grid;gap:8px;max-width:420px}
+.dm-fields label{font-weight:600;font-size:16px;line-height:1.35}
+.dm-fields input{font:inherit;font-weight:700;font-size:20px;width:100%;max-width:240px;min-height:52px;padding:0 16px;margin-bottom:12px;border:1.5px solid rgba(64,3,42,.3);border-radius:var(--r-sm);background:var(--white);color:var(--plum);font-variant-numeric:tabular-nums}
+.dm-fields input:hover{border-color:var(--plum)}
+.dm-res{display:grid;gap:4px;padding:28px 26px 24px;border-radius:26px;background:var(--white)}
+.dm-res-k{font-size:16px;font-weight:500;color:var(--dusty)}
+.dm-res-n{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1.05;letter-spacing:-.03em;font-variation-settings:"SHRP" 100;font-variant-numeric:tabular-nums;display:inline-block}
+.dm-res-u{font-size:18px;font-weight:600}
+.dm-res-why{margin-top:12px;font-size:15px;color:var(--dusty)}
+.dm-res-plan{display:grid;gap:14px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.dm-res-plan p{font-size:16px;font-weight:500}
+.dm-res-plan .btn{justify-self:start}
+
+.nav a[aria-current="page"]{color:var(--white);background:rgba(255,255,255,.1)}
+
+/* телефон: бизнесы в одну прокручиваемую строку */
+@media(max-width:639px){
+  .dm-pick{width:100%}
+  .dm-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:2px var(--pad);scroll-padding:0 var(--pad)}
+  .dm-tabs::-webkit-scrollbar{display:none}
+  .dm-tabs button{flex:none}
+}
