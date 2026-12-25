@@ -1,3 +1,10 @@
-# Kezek AI
+# Kezek AI — сайт
 
-Сайт Kezek AI — ИИ-администратор для бизнеса: https://emirsayd.github.io/kezek-ai/
+Статический сайт для GitHub Pages: https://emirsayd.github.io/kezek-ai/
+
+- `index.html` — главная (RU / ҚАЗ)
+- `privacy/` — политика конфиденциальности
+- `terms/` — условия использования
+- `demo/` — демо-чат ассистента
+- `assets/` — стили, скрипт переключения языка, логотип и иконки
+- `DESIGN.md` — цвета, типографика и правила оформления

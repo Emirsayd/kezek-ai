@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kezek AI — ИИ-администратор: демо</title>
+<meta name="claude:search" content="Kezek AI: interactive demo of an AI receptionist chat for small businesses: a beauty salon, barbershop, dental clinic or car service, all fictional. A visitor picks a business, types questions or taps quick replies, and the assistant answers about prices, hours and free slots, takes a booking or passes a question to a human. A visitor can also enter their own business name and prices, switch the chat look between WhatsApp, Instagram and Telegram, see the owner's notifications with confirm and decline buttons, use a calculator of money lost to slow replies, and read what the assistant can do (Google Calendar sync, per-master calendars, self-service cancel), prices, setup steps and a short FAQ. Phone messenger chat on a deep plum page with rose accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--plum:light-dark(#2e1630,#1a0c1b);--plum2:light-dark(#3d2140,#251326);--line:rgba(255,255,255,.14);
+--ink:#fff;--soft:light-dark(#e9d3dc,#cdb3be);--rose:#ef7896;--rose-ink:#2e1630;
+--paper:light-dark(#fff,#1d1b22);--paper-ink:light-dark(#1d1b22,#f1eef3);--muted:light-dark(#6b6470,#a59eab);
+--chat:light-dark(#efe7de,#141317);--me:light-dark(#d9fdd3,#1f4d3a);--bot:light-dark(#fff,#2a2830);--t:light-dark(#1b1a1f,#eee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--plum);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 10px;font-weight:800}
+p{margin:0 0 12px;color:var(--soft);max-width:58ch}
+small,.note{font-size:13px;color:var(--soft)}
+button,input,textarea{font-family:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+
+/* шапка */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+.logo{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.2)}
+.bar nav{display:flex;gap:6px;font-size:15px}
+.bar nav a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;border-radius:10px}.bar nav a:hover{color:#fff}
+@media(max-width:600px){.bar nav a:not(.keep){display:none}.bar nav a.keep{border:1.5px solid var(--line);border-radius:999px;padding:0 16px;color:#fff;font-weight:700}}
+
+/* первый экран */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:48px;align-items:center;padding:24px 0 64px}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:48px}}
+.lead{font-size:18px}
+.pick{margin:26px 0 8px;font-size:14px;color:var(--soft);font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:1.5px solid var(--line);background:transparent;color:#fff;border-radius:999px;padding:0 16px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
+.tabs button:hover{border-color:rgba(255,255,255,.4)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--rose-ink);border-color:#fff}
+.tabs button.add{border-style:dashed}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--rose);color:var(--rose-ink);border:0;border-radius:999px;min-height:52px;padding:0 26px;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none}
+.cta:hover{filter:brightness(1.06)}
+.cta[hidden]{display:none}
+.cta.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--soft)}
+.facts b{color:#fff}
+
+/* форма своего бизнеса */
+.custom{background:var(--plum2);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;display:grid;gap:12px}
+.custom[hidden]{display:none}
+.custom label{display:grid;gap:5px;font-size:14px;color:var(--soft);font-weight:500}
+.custom input,.custom textarea{font-size:16px;border-radius:10px;border:0;padding:11px 12px;background:#fff;color:#1d1b22;width:100%}
+.custom textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.go{background:var(--rose);color:var(--rose-ink);border:0;border-radius:999px;min-height:48px;font-weight:800;font-size:16px;cursor:pointer}
+
+/* телефон */
+.device{display:grid;gap:12px;justify-items:center}
+.phone{--hd:#075e54;--hdt:#fff;--acc:#075e54;width:100%;background:var(--chat);color:var(--t);border-radius:34px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);display:flex;flex-direction:column;height:min(700px,82vh);border:9px solid #0d0c0f}
+@media(max-width:880px){.phone{height:min(640px,78vh)}}
+.top{background:var(--hd);color:var(--hdt);padding:10px 12px;display:flex;gap:10px;align-items:center;border-bottom:1px solid rgba(0,0,0,.08)}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--rose);color:var(--rose-ink);display:grid;place-items:center;font-weight:800;flex:none}
+.top .tt{flex:1}
+.top small{display:block;opacity:.85;font-size:13px;color:inherit}
+.reset{background:transparent;border:1px solid currentColor;color:inherit;opacity:.8;border-radius:16px;font-size:13px;font-weight:700;padding:0 10px;min-height:32px;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:7px 10px 4px 12px;border-radius:12px;font-size:15px;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.m .x{white-space:pre-wrap}
+.m .meta{display:block;text-align:end;font-size:12px;opacity:.6;margin-top:2px}
+.b{background:var(--bot);align-self:flex-start;border-top-left-radius:3px}
+.u{background:var(--me);align-self:flex-end;border-top-right-radius:3px}
+.u .meta{color:#34b7f1;opacity:1}
+.typing .x{opacity:.6;font-style:italic}
+.speed{align-self:center;font-size:12px;background:rgba(0,0,0,.08);border-radius:10px;padding:2px 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--acc);background:var(--bot);color:inherit;border-radius:20px;padding:0 14px;min-height:38px;font-weight:700;font-size:14px;cursor:pointer}
+#f{display:flex;gap:8px;padding:8px 10px 12px}
+#q{flex:1;font-size:16px;border-radius:22px;border:1px solid rgba(0,0,0,.15);padding:10px 14px;background:var(--bot);color:var(--t)}
+#f button{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.phone[data-skin=ig]{--hd:light-dark(#fff,#000);--hdt:light-dark(#111,#fff);--acc:#7b3fe4;--me:linear-gradient(135deg,#7b3fe4,#d6249f);--chat:light-dark(#fff,#000);--bot:light-dark(#efefef,#262626)}
+.phone[data-skin=ig] .u{color:#fff}.phone[data-skin=ig] .u .meta{color:#fff;opacity:.8}.phone[data-skin=ig] .m{box-shadow:none;border-radius:18px}
+.phone[data-skin=ig] .ava{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff}
+.phone[data-skin=tg]{--hd:light-dark(#517da2,#17212b);--hdt:#fff;--acc:#3390ec;--me:light-dark(#effdde,#2b5278);--chat:light-dark(#b9d1e3,#0e1621);--bot:light-dark(#fff,#182533)}
+.phone[data-skin=tg] .u .meta{color:#4fae4e}
+.seg{display:flex;gap:4px;align-items:center;background:var(--plum2);border:1px solid var(--line);border-radius:999px;padding:4px;font-size:13px;color:var(--soft)}
+.seg span{padding:0 8px 0 10px}
+.seg button{border:0;background:transparent;color:#fff;border-radius:999px;padding:0 12px;min-height:36px;font-weight:700;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--rose-ink)}
+
+/* светлые секции */
+.band{background:var(--paper);color:var(--paper-ink);padding:72px 0}
+.band p,.band small{color:var(--muted)}
+.band h2{color:var(--paper-ink)}
+.band.alt{background:light-dark(#f6eff2,#16141a)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:880px){.split{grid-template-columns:minmax(0,1fr);gap:28px}.band{padding:52px 0}}
+.points{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px}
+.points li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.points i{width:28px;height:28px;border-radius:50%;background:light-dark(#fde4eb,#4a1f2c);color:light-dark(#b23a5a,#ff9fb6);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.points b{display:block;font-size:17px}
+.points span{color:var(--muted)}
+
+/* уведомления владельца */
+.lock{background:linear-gradient(160deg,#2b2d42,#14151f);border-radius:28px;padding:22px 16px 26px;min-height:300px;display:grid;align-content:start;gap:10px;color:#fff}
+.lock .clock{text-align:center;font-size:44px;font-weight:700;line-height:1;margin:6px 0 2px}
+.lock .day{text-align:center;font-size:14px;opacity:.7;margin-bottom:12px}
+.leads{display:grid;gap:8px}
+.lead-n{background:rgba(255,255,255,.92);color:#1b1a1f;border-radius:16px;padding:10px 12px;font-size:14px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;animation:pop .35s ease}
+.lead-n .ic{width:34px;height:34px;border-radius:9px;background:#2aabee;color:#fff;display:grid;place-items:center;font-weight:800}
+.lead-n.q .ic{background:#f0a020}
+.lead-n b{display:block}.lead-n span{white-space:pre-line}
+.lead-n small{color:#666;display:block;font-size:12px}
+.lead-n .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.lead-n .acts button{min-height:44px;padding:0 12px;border-radius:12px;border:0;background:#e9e6ee;color:#1b1a1f;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.lead-n .acts button:hover{background:#dcd8e3}
+.lead-n .st{margin-top:6px;font-weight:700;font-size:13px}
+.lead-n .st.ok{color:#1d7a46}.lead-n .st.no{color:#b23a5a}
+.empty{text-align:center;font-size:14px;opacity:.75;padding:18px 10px;border:1px dashed rgba(255,255,255,.25);border-radius:16px}
+@keyframes pop{from{transform:translateY(-8px);opacity:0}}
+
+/* калькулятор */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:880px){.calc{grid-template-columns:minmax(0,1fr);gap:24px}}
+.calc label{display:grid;gap:6px;font-weight:700;font-size:15px;margin-bottom:16px}
+.calc input{font-size:18px;font-weight:700;border:1.5px solid light-dark(#d9d2dc,#3a3640);border-radius:12px;padding:12px 14px;width:100%;max-width:260px;background:var(--paper);color:var(--paper-ink)}
+.res b{display:block;font-size:clamp(40px,7vw,64px);line-height:1;color:light-dark(#c63d63,#ff7a9c);font-weight:800;letter-spacing:-.02em}
+.res .unit{font-size:20px;font-weight:700;margin:8px 0 14px;color:var(--paper-ink)}
+.res small{color:var(--muted);font-size:14px}
+
+/* шаги */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;position:relative}
+.steps div{padding:0 18px 0 0;position:relative}
+.steps div::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:#c63d63;margin-bottom:14px;box-shadow:0 0 0 5px light-dark(#fde4eb,#3a1f29)}
+.steps div::after{content:"";position:absolute;top:6px;left:20px;right:6px;height:2px;background:light-dark(#efd6df,#3a2a33)}
+.steps div:last-child::after{display:none}
+.steps b{display:block;font-size:17px;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps div{padding:0 0 24px 36px}.steps div::before{position:absolute;left:0;top:5px;margin:0}.steps div::after{top:26px;bottom:2px;left:6px;right:auto;width:2px;height:auto}.steps div:last-child{padding-bottom:0}}
+
+/* цены */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.incl{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px;color:var(--muted);font-size:15px}
+.incl b{color:var(--paper-ink)}
+.plan{border:1.5px solid light-dark(#e4dce6,#33303a);border-radius:22px;padding:26px}
+.plan.hot{border-color:#c63d63;box-shadow:0 10px 40px rgba(198,61,99,.12)}
+.plan h3{margin:0 0 4px;font-size:20px}
+.plan .price{font-size:30px;font-weight:800;margin:10px 0 2px}
+.plan .price small{font-size:15px;color:var(--muted);font-weight:500}
+.plan ul{margin:16px 0 0;padding-left:18px;color:var(--muted)}
+.plan li{margin:4px 0}
+.tag{display:inline-block;background:light-dark(#fde4eb,#4a1f2c);color:light-dark(#b23a5a,#ff9fb6);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.offer{margin-top:26px;font-size:15px;color:var(--paper-ink);background:light-dark(#fde4eb,#2c1820);border:1.5px solid light-dark(#f5c3d1,#4a2633);border-radius:18px;padding:18px 20px;display:grid;gap:8px}
+.offer b{font-size:17px}
+.offer ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.offer li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
+.offer li::before{content:"✓";color:#c63d63;font-weight:800}
+
+/* возможности */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:30px}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feats{grid-template-columns:minmax(0,1fr);gap:22px}}
+.feat{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.feat svg{width:40px;height:40px;padding:9px;border-radius:12px;background:light-dark(#fde4eb,#4a1f2c);color:light-dark(#b23a5a,#ff9fb6);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat b{display:block;font-size:17px;margin-bottom:2px}
+.feat span{color:var(--muted);font-size:15px}
+.red{display:inline-block;width:10px;height:10px;border-radius:3px;background:#d50000;vertical-align:baseline;margin:0 2px}
+
+/* вопросы */
+.faq{margin-top:26px;max-width:760px;border-top:1px solid light-dark(#e4dce6,#33303a)}
+.faq details{border-bottom:1px solid light-dark(#e4dce6,#33303a)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:700;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:light-dark(#fde4eb,#4a1f2c);color:light-dark(#b23a5a,#ff9fb6);font-size:20px;font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px;border-radius:6px}
+.faq details p{margin:0 0 18px;color:var(--muted)}
+
+/* финал */
+.final{padding:72px 0;text-align:center}
+.final p{margin:0 auto 6px}
+footer{padding:24px 0 36px;text-align:center;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.lead-n{animation:none}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar"><div class="logo"><img src="data:image/webp;base64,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" alt="" width="34" height="34" style="border-radius:9px;display:block">Kezek AI</div><nav aria-label="Разделы"><a href="#features">Возможности</a><a href="#loss">Калькулятор</a><a href="#price" class="keep">Цены</a><a href="#faq">Вопросы</a></nav></header>
+
+<section class="hero">
+<div>
+<h1>Администратор, который отвечает клиентам сразу, даже ночью</h1>
+<p class="lead">Отвечает днём и ночью, называет цены и сам записывает клиентов. Попробуйте прямо сейчас: напишите в чат, как обычный клиент.</p>
+<div class="pick" id="pickl">Выберите бизнес</div>
+<div class="tabs" id="tabs" role="group" aria-labelledby="pickl"></div>
+<form class="custom" id="custom" hidden>
+<b>Ваш бизнес за минуту</b>
+<div class="row2">
+<label>Название<input id="c_name" maxlength="40" placeholder="Например, Nail Studio"></label>
+<label>Часы работы<input id="c_hours" maxlength="60" placeholder="ежедневно с 10:00 до 20:00"></label>
+</div>
+<label>Адрес<input id="c_addr" maxlength="80" placeholder="ул. Абая, 1"></label>
+<label>Услуги и цены, каждая с новой строки<textarea id="c_srv" placeholder="Маникюр — 6000&#10;Педикюр — 9000&#10;Наращивание — 15000"></textarea></label>
+<label>Свободное время, через запятую<input id="c_slots" maxlength="120" placeholder="сегодня 16:00, завтра 11:00, завтра 15:00"></label>
+<button class="go" type="submit">Показать моего ассистента</button>
+</form>
+<button class="cta" type="button" id="try">Написать ассистенту</button>
+<div class="facts"><span><b>24/7</b> без выходных</span><span><b>RU · KZ</b> на языке клиента</span><span><b>Цены</b> только из вашего прайса</span></div>
+<p class="note" style="margin-top:14px">Бизнесы, цены и мастера в демо вымышлены.</p>
+</div>
+
+<div class="device">
+<div class="phone">
+<div class="top"><div class="ava" id="ava"></div><div class="tt"><b id="bname"></b><small>онлайн · ИИ-ассистент</small></div><button class="reset" id="reset" type="button">Заново</button></div>
+<div id="log" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form id="f"><input id="q" autocomplete="off" placeholder="Сообщение" aria-label="Сообщение"><button aria-label="Отправить">➤</button></form>
+</div>
+<div class="seg" id="skins" role="group" aria-label="Мессенджер"><span>Как в</span></div>
+</div>
+</section>
+</div>
+
+<section class="band" id="owner">
+<div class="wrap split">
+<div>
+<h2>Владелец видит каждую запись</h2>
+<p>Ассистент записывает клиента и сразу присылает вам уведомление в Telegram. Если вопрос сложный, он не выдумывает ответ, а передаёт его вам.</p>
+<ul class="points">
+<li><i>✓</i><div><b>Подтверждаете в один тап</b><span>Под каждой записью кнопки ✅ и ❌. Запишитесь в чате и нажмите их в уведомлении.</span></div></li>
+<li><i>?</i><div><b>Сложное передаёт человеку</b><span>Спросите в чате про парковку или скидки, и посмотрите, что придёт владельцу.</span></div></li>
+<li><i>⏱</i><div><b>Закрываете время сообщением</b><span>Пишете боту «завтра с 15 до 17 занято», и это время больше не предлагается.</span></div></li>
+</ul>
+</div>
+<div class="lock" aria-label="Экран телефона владельца">
+<div class="clock" id="clock"></div><div class="day" id="day"></div>
+<div class="leads" id="leads"></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="features">
+<div class="wrap">
+<h2>Что умеет ассистент</h2>
+<p>Работает в мессенджерах, где вам уже пишут клиенты.</p>
+<div class="feats">
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Отвечает 24/7</b><span>Днём, ночью и в выходные. На русском и казахском, на языке клиента.</span></div></div>
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><b>Называет цены</b><span>Только из вашего прайса. Чего нет в прайсе, не придумывает.</span></div></div>
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><div><b>Записывает без накладок</b><span>Отдельный календарь у каждого мастера, двойной записи не будет.</span></div></div>
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M5.5 15a7.5 7.5 0 0 0 13 2M18.5 9a7.5 7.5 0 0 0-13-2"/></svg><div><b>Клиент сам переносит</b><span>Отменить или перенести запись клиент может в том же чате.</span></div></div>
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h3"/></svg><div><b>Google Календарь</b><span>Записи ассистента видны в нём <i class="red" aria-hidden="true"></i> красным. Время, занятое в Google, клиентам не предлагается.</span></div></div>
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 16h.01M10 9.5a2 2 0 1 1 2.5 1.9c-.3.1-.5.4-.5.7V13"/></svg><div><b>Сложное — человеку</b><span>Если вопрос нестандартный, ассистент передаёт его вам и не выдумывает ответ.</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="loss">
+<div class="wrap calc">
+<div>
+<h2>Сколько клиентов уходит без ответа</h2>
+<p>Вечером и в выходные клиенты пишут, не дожидаются ответа и уходят к тем, кто ответил быстрее.</p>
+<label for="k1">Сообщений в нерабочее время в день<input id="k1" type="number" min="0" inputmode="numeric" value="5"></label>
+<label for="k2">Средний чек, ₸<input id="k2" type="number" min="0" inputmode="numeric" value="8000"></label>
+<label for="k3">Сколько из них уходят без ответа, %<input id="k3" type="number" min="0" max="100" inputmode="numeric" value="40"></label>
+</div>
+<div class="res"><small>Вы теряете примерно</small><b id="kres"></b><div class="unit">тенге в месяц</div><small id="kres2"></small></div>
+</div>
+</section>
+
+<section class="band alt" id="how">
+<div class="wrap">
+<h2>Подключение за 1–3 дня</h2>
+<p>Вам ничего не нужно устанавливать: всё настраиваем мы.</p>
+<div class="steps">
+<div><b>Демонстрация</b><span>15 минут онлайн: показываем ассистента на ваших ценах.</span></div>
+<div><b>Настройка</b><span>Вносим прайс, мастеров, часы и правила записи.</span></div>
+<div><b>Тестовая неделя</b><span>Ассистент работает бесплатно, вы смотрите на результат.</span></div>
+<div><b>Работа</b><span>Отвечает и записывает 24/7, цены меняем по вашей просьбе.</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="price">
+<div class="wrap">
+<h2>Цены</h2>
+<p>Без долгих договоров: отключить можно в любой момент.</p>
+<div class="plans">
+<div class="plan"><h3>Старт</h3><p>До 300 сообщений в месяц, один канал</p><div class="price">15 000 ₸ <small>в месяц</small></div><small>настройка 30 000 ₸</small>
+<ul><li>Мастер или небольшая студия</li><li>Ответы и цены 24/7</li><li>Запись и уведомления владельцу</li></ul></div>
+<div class="plan hot"><span class="tag">Чаще выбирают</span><h3>Стандарт</h3><p>До 1 000 сообщений в месяц, два канала на выбор</p><div class="price">29 000 ₸ <small>в месяц</small></div><small>настройка 45 000 ₸</small>
+<ul><li>Обычный салон или барбершоп</li><li>Календарь записей по мастерам</li><li>Управление временем сообщениями</li></ul></div>
+<div class="plan"><h3>Бизнес</h3><p>До 3 000 сообщений в месяц</p><div class="price">59 000 ₸ <small>в месяц</small></div><small>настройка 60 000 ₸</small>
+<ul><li>Клиника, сеть, доставка</li><li>Instagram, WhatsApp и Telegram</li><li>Всё из «Стандарта»</li></ul></div>
+</div>
+<div class="incl">
+<div><b>Сообщение</b> — одно сообщение клиента. Разговор с записью обычно 5–8&nbsp;сообщений.</div>
+<div><b>Лимит не отключает ассистента:</b> сверх лимита 2&nbsp;000&nbsp;₸ за&nbsp;каждые 100&nbsp;сообщений.</div>
+<div><b>В абонентскую плату входит всё:</b> работа ИИ, сервер и любые изменения цен и графика.</div>
+</div>
+<div class="offer"><b>Первым клиентам</b>
+<ul><li>Скидка 50% на настройку</li><li>Бесплатная тестовая неделя</li><li>Не понравится в первый месяц, вернём деньги за настройку</li></ul></div>
+</div>
+</section>
+
+<section class="band alt" id="faq">
+<div class="wrap">
+<h2>Частые вопросы</h2>
+<div class="faq">
+<details><summary>А если ассистент ответит неправильно?</summary><p>Он отвечает только по вашему прайсу и графику. Если не знает ответа, не выдумывает, а передаёт вопрос вам. Тексты и цены поправим по первой просьбе, это входит в абонентскую плату.</p></details>
+<details><summary>Это дорого?</summary><p>«Старт» стоит 15&nbsp;000&nbsp;₸ в месяц. Сравните с суммой в калькуляторе выше. Первую неделю можно проверить бесплатно.</p></details>
+<details><summary>Работает в WhatsApp?</summary><p>Да. Ещё в Instagram и Telegram. На «Старте» один канал на выбор, на «Стандарте» два, на «Бизнесе» все три сразу.</p></details>
+<details><summary>Что будет, если сообщений больше лимита?</summary><p>Ассистент не отключится и продолжит отвечать. Сверх лимита 2&nbsp;000&nbsp;₸ за каждые 100 сообщений.</p></details>
+<details><summary>Нужно что-то устанавливать?</summary><p>Нет. Всё настраиваем мы за 1–3 дня, клиенты пишут в привычный мессенджер, а вы получаете уведомления в Telegram.</p></details>
+<details><summary>Можно отказаться?</summary><p>Да, в любой момент, без долгих договоров. Если не понравится в первый месяц, вернём деньги за настройку.</p></details>
+</div>
+</div>
+</section>
+
+<div class="wrap final">
+<h2>Хотите такого ассистента для своего бизнеса?</h2>
+<p id="final_p">Напишите нам: покажем ассистента на ваших ценах, бесплатно.</p>
+<a class="cta" id="contact" href="#" hidden>Обсудить в Telegram</a>
+<button class="cta ghost" type="button" id="try2">Попробовать ещё раз в чате</button>
+</div>
+<footer>Kezek AI — ИИ-администратор для бизнеса · <a href="https://instagram.com/kezek_ai" style="color:inherit">Instagram @kezek_ai</a> · <a href="https://t.me/myadmin_emir_bot" style="color:inherit">Telegram</a> · <a href="https://wa.me/77071138070" style="color:inherit">WhatsApp +7 707 113 80 70</a><br>Казахстан · Kezek AI<br>Все бизнесы и цены в демо-чате вымышлены</footer>
+
+<script>
+{
+const BIZ = {
+  salon: { tab: "Салон красоты", name: "Beauty Room", ava: "BR", who: "Записала",
+    hours: "ежедневно с 10:00 до 21:00", address: "ул. Примерная, 10, 2 этаж",
+    services: [["Женская стрижка", 8000, "Айгерим"], ["Окрашивание", "от 15 000", "Айгерим"], ["Маникюр", 6000, "Дана"], ["Маникюр + гель-лак", 9000, "Дана"], ["Педикюр", 10000, "Дана"], ["Брови", 4000, "Мадина"]],
+    slots: ["сегодня 15:00", "сегодня 18:30", "завтра 11:00", "завтра 14:00", "завтра 17:30"],
+    chips: ["Сколько стоит маникюр?", "Хочу записаться", "Есть парковка?", "Во сколько работаете?"] },
+  barber: { tab: "Барбершоп", name: "Brothers Barber", ava: "BB", who: "Записал",
+    hours: "ежедневно с 10:00 до 22:00", address: "пр. Образцовый, 25",
+    services: [["Мужская стрижка", 6000, "Ерлан"], ["Стрижка + борода", 9000, "Ерлан"], ["Оформление бороды", 4000, "Тимур"], ["Детская стрижка", 4500, "Тимур"], ["Камуфляж седины", 5000, "Ерлан"]],
+    slots: ["сегодня 19:00", "сегодня 20:30", "завтра 12:00", "завтра 16:00"],
+    chips: ["Сколько стрижка с бородой?", "Хочу записаться", "Стрижёте детей?", "До скольки работаете?"] },
+  dental: { tab: "Стоматология", name: "Smile Dent", ava: "SD", who: "Записала",
+    hours: "пн–сб с 9:00 до 20:00, вс выходной", address: "ул. Тестовая, 3, 1 этаж",
+    services: [["Консультация и осмотр", "бесплатно", "Др. Ахметова"], ["Профессиональная чистка", 18000, "Др. Ахметова"], ["Лечение кариеса", "от 15 000", "Др. Сериков"], ["Отбеливание", 45000, "Др. Сериков"]],
+    slots: ["сегодня 17:00", "завтра 10:00", "завтра 13:30", "послезавтра 9:00"],
+    chips: ["Сколько стоит чистка?", "Хочу на консультацию", "Болит зуб, что делать?", "Работаете в воскресенье?"] },
+  auto: { tab: "Автосервис", name: "Garage Pro", ava: "GP", who: "Записал",
+    hours: "ежедневно с 9:00 до 20:00", address: "ул. Промышленная, 7",
+    services: [["Замена масла (работа)", 5000, "мастер-приёмщик"], ["Диагностика ходовой", 8000, "мастер-приёмщик"], ["Компьютерная диагностика", 7000, "мастер-приёмщик"], ["Шиномонтаж (4 колеса)", 12000, "мастер-приёмщик"], ["Развал-схождение", 10000, "мастер-приёмщик"]],
+    slots: ["сегодня 16:00", "завтра 9:30", "завтра 13:00", "завтра 18:00"],
+    chips: ["Сколько стоит шиномонтаж?", "Хочу записаться", "Стучит подвеска", "Где вы находитесь?"] }
+};
+
+const fmt = p => typeof p === "number" ? p.toLocaleString("ru-RU") + " ₸" : (/\d/.test(p) ? p + " ₸" : p);
+const priceOf = b => b.services.map(s => `• ${s[0]}: ${fmt(s[1])}`).join("\n");
+const now = () => new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+
+const sys = b => `Ты администратор "${b.name}" в мессенджере. Отвечай коротко (1-4 предложения), тепло, можно 1 эмодзи. Отвечай на языке клиента: русский, казахский или английский.
+Часы: ${b.hours}. Адрес: ${b.address}.
+Услуги и цены:
+${b.services.map(s => `• ${s[0]}: ${fmt(s[1])}${s[2] ? " (" + s[2] + ")" : ""}`).join("\n")}
+Свободное время: ${b.slots.join(", ")}.
+Правила:
+- Не выдумывай услуги, цены, время, скидки, парковку и другие факты, которых нет выше.
+- Не ставь диагнозы и не давай медицинских или технических советов, предложи записаться на осмотр.
+- Если не знаешь ответа или вопрос сложный, скажи, что передал вопрос администратору и он скоро напишет, и в конце добавь строку: [ВОПРОС] суть вопроса
+- Запись: собери услугу, время из свободных, имя и телефон. Когда всё есть, подтверди запись и в конце добавь строку: [ЗАЯВКА] Имя | Телефон | Услуга | Время`;
+
+let key = "salon", skin = "wa", custom = null, calc = { k1: 5, k2: 8000, k3: 40 }, state = { msgs: [], leads: [], flow: null };
+const SKINS = { wa: "WhatsApp", ig: "Instagram", tg: "Telegram" };
+const $ = id => document.getElementById(id);
+const log = $("log"), chipsEl = $("chips"), leadsEl = $("leads"), tabs = $("tabs");
+let sample = null, busy = false;
+const B = () => BIZ[key];
+
+function bubble(role, text, time) {
+  const d = document.createElement("div");
+  d.className = "m " + (role === "user" ? "u" : "b");
+  const x = document.createElement("span"); x.className = "x"; x.textContent = text;
+  const m = document.createElement("span"); m.className = "meta"; m.textContent = (time || now()) + (role === "user" && skin !== "ig" ? " ✓✓" : "");
+  d.append(x, m); log.appendChild(d); log.scrollTop = log.scrollHeight;
+  return d;
+}
+function speed(sec) { const s = document.createElement("div"); s.className = "speed"; s.textContent = `ответ за ${sec} сек`; log.appendChild(s); }
+function renderLeads() {
+  leadsEl.innerHTML = "";
+  if (!state.leads.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "Пока пусто. Запишитесь в чате выше, и здесь появится уведомление, как у владельца."; leadsEl.appendChild(e); return; }
+  state.leads.slice().reverse().forEach(l => {
+    const d = document.createElement("div"); d.className = "lead-n" + (l.kind === "q" ? " q" : "");
+    const ic = document.createElement("div"); ic.className = "ic"; ic.textContent = l.kind === "q" ? "?" : "✓";
+    const t = document.createElement("div"); const b = document.createElement("b"); b.textContent = l.kind === "q" ? "Вопрос администратору" : "Новая запись";
+    const s = document.createElement("span"); s.textContent = l.text; const sm = document.createElement("small"); sm.textContent = l.biz + " · " + l.time;
+    t.append(b, s, sm);
+    if (l.kind !== "q") {
+      if (l.st) { const st = document.createElement("div"); st.className = "st " + l.st; st.textContent = l.st === "ok" ? "✅ Подтверждено, клиенту отправлено" : "❌ Отклонено, клиенту предложат другое время"; t.appendChild(st); }
+      else {
+        const a = document.createElement("div"); a.className = "acts";
+        [["ok", "✅ Принять"], ["no", "❌ Отклонить"]].forEach(([v, txt]) => { const bt = document.createElement("button"); bt.type = "button"; bt.textContent = txt; bt.addEventListener("click", () => { l.st = v; renderLeads(); save(); }); a.appendChild(bt); });
+        t.appendChild(a);
+      }
+    }
+    d.append(ic, t); leadsEl.appendChild(d);
+  });
+}
+function setChips(list) {
+  chipsEl.innerHTML = "";
+  list.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.addEventListener("click", () => send(t)); chipsEl.appendChild(b); });
+}
+function save() { window.claude?.hot?.snapshot?.(() => ({ key, state, skin, custom, calc })); }
+function addMsg(role, text) { state.msgs.push({ role, content: text, time: now() }); save(); }
+function addLead(kind, text) { state.leads.push({ kind, text, biz: B().name, time: now() }); renderLeads(); save(); }
+
+function ruleReply(t) {
+  const b = B(), s = t.toLowerCase(), f = state.flow;
+  if (f) {
+    if (f.step === "service") { f.service = t; f.step = "time"; setChips(b.slots); return "Отлично! Есть свободное время:\n" + b.slots.join("\n") + "\nКогда вам удобно?"; }
+    if (f.step === "time") { f.time = t; f.step = "name"; setChips([]); return "Как вас зовут?"; }
+    if (f.step === "name") { f.name = t; f.step = "phone"; return "И номер телефона для подтверждения:"; }
+    if (f.step === "phone") { addLead("b", `${f.name}, ${t}\n${f.service}, ${f.time}`); state.flow = null; setChips(b.chips); return `Готово, ${f.name}! ${b.who} вас: ${f.service}, ${f.time}. Ждём по адресу: ${b.address} 😊`; }
+  }
+  if (/запис|запиш|консультац|свобод|окно|приём|прием/.test(s)) { state.flow = { step: "service" }; setChips(b.services.map(x => x[0])); return "С радостью запишу! На какую услугу?"; }
+  if (/сколько|цен|стоим|прайс|почём|почем|бағас/.test(s)) return "Наши цены:\n" + priceOf(b) + "\n\nЗаписать вас?";
+  if (/до скольк|во скольк|час|работа|открыт|воскрес|выходн/.test(s)) return "Мы работаем " + b.hours + ".";
+  if (/адрес|где|наход|доехат|мекенжай/.test(s)) return "Наш адрес: " + b.address + ".";
+  if (/привет|здравств|добр|сәлем|салем/.test(s)) return `Здравствуйте! Я ассистент ${b.name} 😊 Подскажу цены, свободное время или сразу запишу вас.`;
+  addLead("q", `«${t}»`);
+  return "Хороший вопрос! Передал его администратору, он ответит вам в течение 15 минут. А пока могу подсказать цены или записать вас 😊";
+}
+
+async function aiReply() {
+  const el = bubble("bot", "печатает…"); el.classList.add("typing");
+  const x = el.querySelector(".x"), t0 = Date.now();
+  const clean = s => s.replace(/\[(ЗАЯВКА|ВОПРОС)\][\s\S]*$/, "").trim();
+  try {
+    const hist = state.msgs.slice(-14).map(m => ({ role: m.role, content: m.content }));
+    const r = await sample([{ role: "user", content: sys(B()) + "\n\nДальше переписка с клиентом. Отвечай на его последнее сообщение." }, { role: "assistant", content: "Понял, жду сообщений клиента." }, ...hist],
+      { cache: false, onText: ({ text }) => { el.classList.remove("typing"); x.textContent = clean(text); log.scrollTop = log.scrollHeight; } });
+    const text = r.text || "";
+    const a = text.match(/\[ЗАЯВКА\]\s*(.+)/), q = text.match(/\[ВОПРОС\]\s*(.+)/);
+    if (a) addLead("b", a[1].trim().split("|").map(s => s.trim()).join(", "));
+    if (q) addLead("q", q[1].trim());
+    el.classList.remove("typing"); x.textContent = clean(text);
+    addMsg("assistant", clean(text));
+    speed(Math.max(1, Math.round((Date.now() - t0) / 1000)));
+  } catch (e) {
+    el.remove();
+    if (e?.code === "not_granted") sample = null;
+    const t = ruleReply(state.msgs[state.msgs.length - 1].content);
+    bubble("bot", t); addMsg("assistant", t);
+  }
+}
+
+async function send(text) {
+  text = text.trim(); if (!text || busy) return;
+  busy = true; bubble("user", text); addMsg("user", text);
+  if (sample && !state.flow) await aiReply();
+  else {
+    await new Promise(r => setTimeout(r, 700));
+    const t = ruleReply(text); bubble("bot", t); addMsg("assistant", t); speed(1);
+  }
+  busy = false;
+}
+
+function greet() { return `Здравствуйте! Я ассистент ${B().name} 😊 Подскажу цены, свободное время или сразу запишу вас. Пишите на русском или казахском.`; }
+function draw() {
+  const b = B();
+  $("bname").textContent = b.name; $("ava").textContent = b.ava;
+  [...tabs.children].forEach(t => t.setAttribute("aria-pressed", t.dataset.k === key));
+  document.querySelector(".phone").dataset.skin = skin;
+  [...skinsEl.querySelectorAll("button")].forEach(t => t.setAttribute("aria-pressed", t.dataset.s === skin));
+  log.innerHTML = "";
+  state.msgs.forEach(m => bubble(m.role, m.content, m.time));
+  renderLeads(); setChips(state.flow ? [] : b.chips);
+}
+function switchTo(k) {
+  key = k; const leads = state.leads;
+  state = { msgs: [], leads, flow: null }; addMsg("assistant", greet()); draw();
+}
+
+const skinsEl = $("skins"), cform = $("custom");
+function makeTabs() {
+  tabs.innerHTML = "";
+  Object.entries(BIZ).forEach(([k, b]) => {
+    const t = document.createElement("button"); t.type = "button"; t.dataset.k = k; t.textContent = b.tab;
+    t.addEventListener("click", () => { if (busy) return; cform.hidden = true; switchTo(k); }); tabs.appendChild(t);
+  });
+  const c = document.createElement("button"); c.type = "button"; c.className = "add"; c.textContent = "+ Свой бизнес";
+  c.addEventListener("click", () => { cform.hidden = !cform.hidden; if (!cform.hidden) $("c_name").focus(); }); tabs.appendChild(c);
+}
+Object.entries(SKINS).forEach(([k, n]) => {
+  const t = document.createElement("button"); t.type = "button"; t.dataset.s = k; t.textContent = n;
+  t.addEventListener("click", () => { skin = k; save(); draw(); }); skinsEl.appendChild(t);
+});
+function buildCustom(c) {
+  const services = c.srv.split("\n").map(l => l.trim()).filter(Boolean).slice(0, 15).map(l => {
+    const m = l.match(/^(.+?)\s*[—–:-]\s*(.+)$/);
+    const name = m ? m[1].trim() : l, p = m ? m[2].trim() : "уточняйте";
+    const n = Number(p.replace(/[^\d]/g, ""));
+    return [name, /^\d[\d\s]*$/.test(p.replace(/₸|тг|тенге/gi, "").trim()) && n ? n : p, ""];
+  });
+  const name = c.name.trim() || "Ваш бизнес";
+  const slots = c.slots.split(",").map(s => s.trim()).filter(Boolean).slice(0, 8);
+  return { tab: name, name, ava: name.replace(/[^A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі0-9]/g, "").slice(0, 2).toUpperCase() || "AI", who: "Записали",
+    hours: c.hours.trim() || "ежедневно с 10:00 до 20:00", address: c.addr.trim() || "уточняйте у администратора",
+    services: services.length ? services : [["Консультация", "бесплатно", ""]],
+    slots: slots.length ? slots : ["сегодня 16:00", "завтра 11:00", "завтра 15:00"],
+    chips: [`Сколько стоит ${(services[0] || ["консультация"])[0].toLowerCase()}?`, "Хочу записаться", "Во сколько работаете?", "Где вы находитесь?"] };
+}
+function applyCustom(c) {
+  custom = c; BIZ.custom = buildCustom(c); makeTabs();
+  try { localStorage.setItem("demo-custom", JSON.stringify(c)); } catch (e) {}
+}
+cform.addEventListener("submit", e => {
+  e.preventDefault(); if (busy) return;
+  applyCustom({ name: $("c_name").value, hours: $("c_hours").value, addr: $("c_addr").value, srv: $("c_srv").value, slots: $("c_slots").value });
+  cform.hidden = true; switchTo("custom");
+  if (matchMedia("(max-width:860px)").matches) document.querySelector(".phone").scrollIntoView({ behavior: "smooth" });
+});
+function fillForm(c) { if (!c) return; $("c_name").value = c.name || ""; $("c_hours").value = c.hours || ""; $("c_addr").value = c.addr || ""; $("c_srv").value = c.srv || ""; $("c_slots").value = c.slots || ""; }
+function calcDraw() {
+  const v = id => Math.max(0, Number($(id).value) || 0);
+  calc = { k1: v("k1"), k2: v("k2"), k3: Math.min(100, v("k3")) };
+  const lost = Math.round(calc.k1 * 30 * calc.k3 / 100), money = lost * calc.k2;
+  $("kres").textContent = money.toLocaleString("ru-RU");
+  $("kres2").textContent = `Это около ${lost} клиентов, которые написали, не дождались ответа и ушли. Расчёт примерный.`;
+}
+["k1", "k2", "k3"].forEach(id => $(id).addEventListener("input", () => { calcDraw(); save(); }));
+$("f").addEventListener("submit", e => { e.preventDefault(); const q = $("q"); send(q.value); q.value = ""; });
+$("reset").addEventListener("click", () => { if (busy) return; state = { msgs: [], leads: [], flow: null }; addMsg("assistant", greet()); draw(); });
+
+function start(d) {
+  let c = d && d.custom;
+  if (!c) { try { c = JSON.parse(localStorage.getItem("demo-custom") || "null"); } catch (e) {} }
+  if (c && typeof c.srv === "string") { applyCustom(c); fillForm(c); } else makeTabs();
+  if (d && SKINS[d.skin]) skin = d.skin;
+  if (d && d.calc) { $("k1").value = d.calc.k1; $("k2").value = d.calc.k2; $("k3").value = d.calc.k3; }
+  calcDraw();
+  if (d && d.state && Array.isArray(d.state.msgs) && BIZ[d.key]) { key = d.key; state = d.state; }
+  if (!state.msgs.length) addMsg("assistant", greet());
+  draw();
+}
+
+/* Контакт для кнопки «Обсудить в Telegram»: впишите username бота, например "my_ai_admin_bot" */
+const TG_CONTACT = "myadmin_emir_bot";
+if (TG_CONTACT) { const a = $("contact"); a.href = "https://t.me/" + TG_CONTACT; a.hidden = false; } else { $("try2").classList.remove("ghost"); $("final_p").textContent = "Задайте ассистенту вопрос и запишитесь, как обычный клиент. Уведомление придёт на экран владельца."; }
+function focusChat() {
+  document.querySelector(".phone").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  setTimeout(() => $("q").focus({ preventScroll: true }), 350);
+}
+$("try").addEventListener("click", focusChat);
+$("try2").addEventListener("click", focusChat);
+function tick() {
+  const d = new Date();
+  $("clock").textContent = d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+  $("day").textContent = d.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+}
+tick(); setInterval(tick, 30000);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+window.claude?.use?.("sample").then(s => { sample = s; }).catch(() => {});
+}
+</script>
+
+</body>
+</html>
