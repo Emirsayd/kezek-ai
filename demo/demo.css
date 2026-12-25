@@ -1,7 +1,7 @@
 /* Kezek AI — страница демо. Токены и правила: ../DESIGN.md, общие стили: ../assets/site.css */
 
-/* до запуска появления прячем то, что появится (снимается в demo.js или через 2.5 с) */
-.dm-pre .dm-intro,.dm-pre .dm-controls,.dm-pre .dm-stage{visibility:hidden}
+/* до запуска появления прячем то, что появится (снимается в demo.js или через 1.5 с). Заголовок h1 не прячем — он виден сразу */
+.dm-pre .dm-how,.dm-pre .dm-controls,.dm-pre .dm-stage{visibility:hidden}
 
 /* ───────── первый экран ───────── */
 .dm-hero{padding:36px 0 56px}
@@ -40,7 +40,13 @@ html[lang="kk"] .dm-hero h1{font-size:clamp(32px,4vw,52px);max-width:16ch}
 .dm-custom input,.dm-custom textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:0;border-radius:var(--r-sm);background:var(--white);color:var(--plum)}
 .dm-custom textarea{min-height:120px;resize:vertical}
 .dm-custom input::placeholder,.dm-custom textarea::placeholder{color:#8a5a7c}
-.dm-custom .btn{justify-self:start}
+.dm-custom-acts{display:flex;flex-wrap:wrap;gap:10px}
+.dm-custom-acts [hidden]{display:none}
+.dm-err{font-size:13.5px;font-weight:600;color:var(--pink)}
+.dm-err[hidden]{display:none}
+.dm-custom [aria-invalid="true"]{box-shadow:0 0 0 3px var(--pink)}
+.dm-noscript{margin-top:20px;padding:16px 18px;border:1px dashed var(--line-dark);border-radius:var(--r);font-size:16px;line-height:1.5}
+.dm-noscript a{color:var(--pink)}
 
 /* клиент / владелец на телефоне */
 .dm-switch{display:flex;gap:0;margin-top:24px;padding:4px;border:1px solid var(--line-dark);border-radius:999px}
@@ -74,21 +80,27 @@ html[lang="kk"] .dm-hero h1{font-size:clamp(32px,4vw,52px);max-width:16ch}
 /* ───────── чат клиента (скины) ───────── */
 .dm-chat{--hd:#075E54;--hdt:#fff;--acc:#075E54;--chat:#EFE7DE;--bot:#fff;--me:#D9FDD3;--me-t:#14240f;--t:#1b1a1f;--meta:#4f6b5a;background:var(--chat);color:var(--t)}
 .dm-chat[data-skin="ig"]{--hd:#fff;--hdt:#111;--acc:#6A2FD0;--chat:#fff;--bot:#EFEFEF;--me:linear-gradient(135deg,#6A2FD0,#B81D88);--me-t:#fff;--meta:#5b5b5b}
-.dm-chat[data-skin="tg"]{--hd:#517DA2;--hdt:#fff;--acc:#2B7BD3;--chat:#CFDDE8;--bot:#fff;--me:#EFFDDE;--me-t:#17212b;--meta:#4a7a3d}
+.dm-chat[data-skin="tg"]{--hd:#3E6A8F;--hdt:#fff;--acc:#2B7BD3;--chat:#CFDDE8;--bot:#fff;--me:#EFFDDE;--me-t:#17212b;--meta:#4a7a3d}
 .dm-head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px;background:var(--hd);color:var(--hdt);border-bottom:1px solid rgba(0,0,0,.08)}
 .dm-ava{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);color:var(--plum);font-weight:700;font-size:14px}
 .dm-chat[data-skin="ig"] .dm-ava{box-shadow:0 0 0 2px #fff,0 0 0 4px #D6249F}
 .dm-who{flex:1;min-width:0}
 .dm-who b{display:block;font-size:16px;font-weight:650;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dm-state{display:grid;font-size:13px;line-height:1.3;opacity:.88}
+.dm-state{display:grid;font-size:13px;line-height:1.3}
 .dm-state>span{grid-area:1/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dm-st-typing{visibility:hidden}
 .dm-chat.is-typing .dm-st-typing{visibility:visible}
 .dm-chat.is-typing .dm-st-on{visibility:hidden}
-.dm-reset{flex:none;font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.9}
-.dm-reset:hover{opacity:1}
+.dm-reset{flex:none;display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:13px;font-weight:600;min-height:36px;min-width:36px;padding:0 12px 0 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.dm-reset svg{width:16px;height:16px;flex:none}
+.dm-reset:hover{background:rgba(127,127,127,.14)}
+/* узкий экран: у «Заново» только значок, подпись остаётся для экранных чтецов */
+@media(max-width:400px){.dm-reset{padding:0;justify-content:center;min-width:40px;min-height:40px}.dm-reset-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .dm-chat .dm-head{--focus:currentColor}
 
+.dm-logwrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.dm-jump{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:inline-flex;gap:6px;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--plum);color:var(--white);font:inherit;font-size:13px;font-weight:650;box-shadow:0 6px 16px -6px rgba(0,0,0,.45);cursor:pointer;--focus:var(--plum)}
+.dm-jump[hidden]{display:none}
 .dm-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:14px 12px}
 .dm-m{max-width:86%;padding:8px 12px 5px;font-size:15px;line-height:1.45;border-radius:18px 18px 18px 6px;background:var(--bot);color:var(--t);align-self:flex-start;box-shadow:0 1px 0 rgba(0,0,0,.08);overflow-wrap:anywhere}
 .dm-m .dm-x{white-space:pre-wrap}
@@ -109,15 +121,20 @@ html[lang="kk"] .dm-hero h1{font-size:clamp(32px,4vw,52px);max-width:16ch}
 .dm-sys button{font:inherit;font-weight:700;color:var(--plum);background:none;border:0;padding:6px 2px;min-height:32px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(min-width:960px){.dm-sys button{display:none}}
 
-.dm-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 2px;scrollbar-width:none}
-.dm-chips::-webkit-scrollbar{display:none}
+/* готовые ответы: переносятся в строки (видно всё сразу), выше трёх строк — прокрутка колесом/пальцем и мягкий градиент снизу.
+   Отступ 8px сверху и снизу — чтобы кольцо фокуса (3px + 3px) не срезалось */
+.dm-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;scroll-padding:8px 0;max-height:136px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .dm-chips:empty{display:none}
-.dm-chips button{flex:none;font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--acc);background:var(--bot);color:var(--t);cursor:pointer;touch-action:manipulation}
+.dm-chips.has-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),rgba(0,0,0,.15));mask-image:linear-gradient(#000 calc(100% - 24px),rgba(0,0,0,.15))}
+.dm-chips.has-more:focus-within{-webkit-mask-image:none;mask-image:none}
+/* не влезает в три строки — показываем две с половиной, чтобы было видно, что ряд листается */
+.dm-chips.is-scroll{max-height:122px}
+.dm-chips button{flex:0 1 auto;max-width:100%;font:inherit;font-weight:600;font-size:14px;line-height:1.25;text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:36px;padding:5px 12px;border-radius:18px;border:1.5px solid var(--acc);background:var(--bot);color:var(--t);cursor:pointer;touch-action:manipulation}
 .dm-chat[data-skin="ig"] .dm-chips button{background:#fff}
 .dm-chips button:hover{background:#fff}
 .dm-chat .dm-chips,.dm-chat .dm-form,.dm-chat .dm-log{--focus:var(--plum)}
 .dm-form{display:flex;gap:8px;padding:8px 10px 12px}
-.dm-form input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(0,0,0,.14);background:var(--bot);color:var(--t)}
+.dm-form input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(0,0,0,.45);background:var(--bot);color:var(--t)}
 .dm-chat[data-skin="ig"] .dm-form input{background:#fff}
 .dm-form input::placeholder{color:#6f6670}
 .dm-form button{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;cursor:pointer}
@@ -139,7 +156,7 @@ html[lang="kk"] .dm-hero h1{font-size:clamp(32px,4vw,52px);max-width:16ch}
 .dm-lead-top{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--dusty)}
 .dm-lead-top svg{width:16px;height:16px}
 .dm-lead-top time{margin-left:auto;font-variant-numeric:tabular-nums}
-.dm-lead h3{margin:6px 0 4px;font-size:16px;font-weight:700;font-variation-settings:"SHRP" 100}
+.dm-lead .dm-lead-h{margin:6px 0 4px;font-size:16px;line-height:1.3;letter-spacing:0;font-weight:700;font-variation-settings:"SHRP" 100}
 .dm-lead dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:14px;line-height:1.45}
 .dm-lead dt{color:var(--dusty)}
 .dm-lead dd{margin:0;font-weight:600;overflow-wrap:anywhere}
@@ -173,11 +190,14 @@ html[lang="kk"] .dm-hero h1{font-size:clamp(32px,4vw,52px);max-width:16ch}
 .dm-loss .sec-head{margin-bottom:28px}
 .dm-fields{display:grid;gap:8px;max-width:420px}
 .dm-fields label{font-weight:600;font-size:16px;line-height:1.35}
-.dm-fields input{font:inherit;font-weight:700;font-size:20px;width:100%;max-width:240px;min-height:52px;padding:0 16px;margin-bottom:12px;border:1.5px solid rgba(64,3,42,.3);border-radius:var(--r-sm);background:var(--white);color:var(--plum);font-variant-numeric:tabular-nums}
+.dm-fields input{font:inherit;font-weight:700;font-size:20px;width:100%;max-width:240px;min-height:52px;padding:0 16px;margin-bottom:12px;border:1.5px solid rgba(64,3,42,.6);border-radius:var(--r-sm);background:var(--white);color:var(--plum);font-variant-numeric:tabular-nums}
 .dm-fields input:hover{border-color:var(--plum)}
+.dm-fields input[aria-invalid="true"]{border-color:#B0124A;box-shadow:0 0 0 2px rgba(176,18,74,.25)}
+.dm-fields .dm-err{margin:-8px 0 10px;color:#9C0F42}
+.dm-res{min-width:0}
 .dm-res{display:grid;gap:4px;padding:28px 26px 24px;border-radius:26px;background:var(--white)}
 .dm-res-k{font-size:16px;font-weight:500;color:var(--dusty)}
-.dm-res-n{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1.05;letter-spacing:-.03em;font-variation-settings:"SHRP" 100;font-variant-numeric:tabular-nums;display:inline-block}
+.dm-res-n{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1.05;letter-spacing:-.03em;font-variation-settings:"SHRP" 100;font-variant-numeric:tabular-nums;display:block;min-width:0;overflow-wrap:anywhere}
 .dm-res-u{font-size:18px;font-weight:600}
 .dm-res-why{margin-top:12px;font-size:15px;color:var(--dusty)}
 .dm-res-plan{display:grid;gap:14px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
@@ -186,10 +206,8 @@ html[lang="kk"] .dm-hero h1{font-size:clamp(32px,4vw,52px);max-width:16ch}
 
 .nav a[aria-current="page"]{color:var(--white);background:rgba(255,255,255,.1)}
 
-/* телефон: бизнесы в одну прокручиваемую строку */
+/* телефон: бизнесы переносятся в несколько строк — все вкладки и «+ Свой бизнес» видны сразу */
 @media(max-width:639px){
   .dm-pick{width:100%}
-  .dm-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:2px var(--pad);scroll-padding:0 var(--pad)}
-  .dm-tabs::-webkit-scrollbar{display:none}
-  .dm-tabs button{flex:none}
+  .dm-tabs button{padding:0 14px}
 }

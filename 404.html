@@ -1,28 +1,42 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-title-ru="Страница не найдена — Kezek AI" data-title-kk="Бет табылмады — Kezek AI">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("kezek-lang")==="kk")document.documentElement.lang="kk"}catch(e){}</script>
 <title>Страница не найдена — Kezek AI</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#40032A">
 <link rel="icon" href="/kezek-ai/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..800,0..100&amp;display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="/kezek-ai/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/kezek-ai/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/kezek-ai/assets/site.css">
-<style>.nf{min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 24px}.nf h1{font-size:clamp(40px,8vw,72px);line-height:1.05;margin:24px 0 12px}.nf p{max-width:42ch;margin:0 auto 28px;opacity:.85}.nf .btn-row{justify-content:center}</style>
+<style>
+.nf{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:88px 24px 48px}
+.nf .lang{position:absolute;top:20px;right:20px}
+.nf h1{font-size:clamp(36px,8vw,72px);line-height:1.05;margin:24px 0 12px;overflow-wrap:anywhere}
+.nf p{max-width:42ch;margin:0 auto 28px;opacity:.85}
+.nf .btn-row{justify-content:center}
+.nf .home{display:inline-block;border-radius:12px}
+.nf .home img{display:block}
+</style>
 </head>
 <body>
 <main class="nf dark">
+  <div class="lang" role="group" aria-label="Язык сайта" data-aria-kk="Сайт тілі">
+    <button type="button" data-set-lang="ru" aria-pressed="true" lang="ru" aria-label="RU — Русский">RU</button>
+    <button type="button" data-set-lang="kk" aria-pressed="false" lang="kk" aria-label="ҚАЗ — Қазақша">ҚАЗ</button>
+  </div>
   <div>
-    <a href="/kezek-ai/"><img src="/kezek-ai/assets/mark-96.png" width="64" height="64" alt="Kezek AI"></a>
-    <h1>Такой страницы нет</h1>
-    <p>Возможно, ссылка устарела. Бет табылмады — басты бетке оралыңыз.</p>
+    <a class="home" href="/kezek-ai/" aria-label="Kezek AI — главная" data-aria-kk="Kezek AI — басты бет"><img src="/kezek-ai/assets/mark-96.png" width="64" height="64" alt=""></a>
+    <h1><span data-l="ru">Такой страницы нет</span><span data-l="kk" lang="kk">Мұндай бет жоқ</span></h1>
+    <p><span data-l="ru">Возможно, ссылка устарела. Вернитесь на главную.</span><span data-l="kk" lang="kk">Сілтеме ескірген болуы мүмкін. Басты бетке оралыңыз.</span></p>
     <div class="btn-row">
-      <a class="btn btn-primary btn-lg" href="/kezek-ai/">На главную</a>
-      <a class="btn btn-ghost btn-lg" href="https://wa.me/77071138070">Написать в WhatsApp</a>
+      <a class="btn btn-primary btn-lg" href="/kezek-ai/"><span data-l="ru">На главную</span><span data-l="kk" lang="kk">Басты бетке</span></a>
+      <a class="btn btn-ghost btn-lg" href="https://wa.me/77071138070"><span data-l="ru">Написать в WhatsApp</span><span data-l="kk" lang="kk">WhatsApp-қа жазу</span></a>
     </div>
   </div>
 </main>
+<script src="/kezek-ai/assets/site.js"></script>
 </body>
 </html>

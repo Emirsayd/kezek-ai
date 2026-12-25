@@ -6,24 +6,31 @@
 <script>try{if(localStorage.getItem("kezek-lang")==="kk")document.documentElement.lang="kk"}catch(e){}</script>
 <title>Демо Kezek AI — напишите ассистенту как клиент</title>
 <meta name="description" content="Попробуйте ИИ-администратора Kezek AI: напишите как клиент салона, барбершопа, клиники или автосервиса и посмотрите, какая заявка приходит владельцу.">
-<meta name="claude:search" content="Kezek AI interactive demo: a visitor picks a fictional business (beauty salon, barbershop, dental clinic, car service or their own), writes to the AI receptionist as a client in Russian or Kazakh, books a service (service, time, name, phone) and sees the owner's phone screen where the booking arrives with Accept and Decline buttons. Chat look switches between WhatsApp, Instagram and Telegram. Also a calculator of clients lost without a reply and a link to prices.">
 <link rel="canonical" href="https://emirsayd.github.io/kezek-ai/demo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kezek AI">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="kk_KZ">
 <meta property="og:title" content="Демо Kezek AI — напишите ассистенту как клиент">
 <meta property="og:description" content="Напишите как клиент и посмотрите, какая заявка приходит владельцу.">
 <meta property="og:url" content="https://emirsayd.github.io/kezek-ai/demo/">
 <meta property="og:image" content="https://emirsayd.github.io/kezek-ai/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kezek AI — ИИ-администратор для салонов, клиник и студий">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Демо Kezek AI — напишите ассистенту как клиент">
+<meta name="twitter:description" content="Напишите как клиент и посмотрите, какая заявка приходит владельцу.">
+<meta name="twitter:image" content="https://emirsayd.github.io/kezek-ai/assets/og.png">
 <meta name="theme-color" content="#40032A">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..800,0..100&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="demo.css">
-<script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("dm-pre");setTimeout(function(){d.classList.remove("dm-pre")},2500)}})(document.documentElement)</script>
+<script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("dm-pre");setTimeout(function(){d.classList.remove("dm-pre")},1500)}})(document.documentElement)</script>
 </head>
 <body>
 <a class="skip" href="#main"><span data-l="ru">Перейти к содержанию</span><span data-l="kk" lang="kk">Мазмұнға өту</span></a>
@@ -52,7 +59,7 @@
       <h1 id="demo-title"><span data-l="ru">Напишите ассистенту как&nbsp;клиент</span><span data-l="kk" lang="kk">Ассистентке клиент ретінде жазыңыз</span></h1>
       <ol class="dm-how">
         <li><span class="dm-n">1</span><span><span data-l="ru">Спросите цену или запишитесь — ассистент ответит по прайсу.</span><span data-l="kk" lang="kk">Бағасын сұраңыз немесе жазылыңыз — ассистент прайс бойынша жауап береді.</span></span></li>
-        <li><span class="dm-n">2</span><span><span data-l="ru">Посмотрите, что видит владелец, и примите заявку.</span><span data-l="kk" lang="kk">Бизнес иесі не көретінін қараңыз және өтінімді қабылдаңыз.</span></span></li>
+        <li><span class="dm-n">2</span><span><span data-l="ru">Посмотрите, что видит владелец, и подтвердите заявку.</span><span data-l="kk" lang="kk">Бизнес иесі не көретінін қараңыз және өтінімді растаңыз.</span></span></li>
       </ol>
     </div>
 
@@ -67,22 +74,24 @@
       </div>
     </div>
 
-    <form class="dm-custom" id="custom" hidden>
+    <form class="dm-custom" id="custom" hidden novalidate>
       <b class="dm-custom-t"><span data-l="ru">Ваш бизнес за минуту</span><span data-l="kk" lang="kk">Бизнесіңіз бір минутта</span></b>
       <div class="dm-row2">
-        <label><span><span data-l="ru">Название</span><span data-l="kk" lang="kk">Атауы</span></span><input id="c_name" maxlength="40" data-ph-ru="Например, Nail Studio" data-ph-kk="Мысалы, Nail Studio"></label>
+        <label><span><span data-l="ru">Название</span><span data-l="kk" lang="kk">Атауы</span></span><input id="c_name" maxlength="40" required aria-describedby="c_name_e" data-ph-ru="Например, Nail Studio" data-ph-kk="Мысалы, Nail Studio"><small class="dm-err" id="c_name_e" hidden><span data-l="ru">Напишите название бизнеса</span><span data-l="kk" lang="kk">Бизнес атауын жазыңыз</span></small></label>
         <label><span><span data-l="ru">Часы работы</span><span data-l="kk" lang="kk">Жұмыс уақыты</span></span><input id="c_hours" maxlength="60" data-ph-ru="ежедневно с 10:00 до 20:00" data-ph-kk="күн сайын 10:00–20:00"></label>
       </div>
       <label><span><span data-l="ru">Адрес</span><span data-l="kk" lang="kk">Мекенжай</span></span><input id="c_addr" maxlength="80" data-ph-ru="ул. Абая, 1" data-ph-kk="Абай к-сі, 1"></label>
-      <label><span><span data-l="ru">Услуги и цены, каждая с новой строки</span><span data-l="kk" lang="kk">Қызметтер мен бағалар, әрқайсысы жаңа жолдан</span></span><textarea id="c_srv" data-ph-ru="Маникюр — 6000&#10;Педикюр — 9000&#10;Наращивание — 15000" data-ph-kk="Маникюр — 6000&#10;Педикюр — 9000&#10;Ұзарту — 15000"></textarea></label>
+      <label><span><span data-l="ru">Услуги и цены, каждая с новой строки</span><span data-l="kk" lang="kk">Қызметтер мен бағалар, әрқайсысы жаңа жолдан</span></span><textarea id="c_srv" required maxlength="1500" aria-describedby="c_srv_e" data-ph-ru="Маникюр — 6000&#10;Педикюр — 9000&#10;Наращивание — 15000" data-ph-kk="Маникюр — 6000&#10;Педикюр — 9000&#10;Ұзарту — 15000"></textarea><small class="dm-err" id="c_srv_e" hidden><span data-l="ru">Добавьте хотя бы одну услугу, например «Маникюр — 6000»</span><span data-l="kk" lang="kk">Кемінде бір қызмет қосыңыз, мысалы: «Маникюр — 6000»</span></small></label>
       <label><span><span data-l="ru">Свободное время, через запятую</span><span data-l="kk" lang="kk">Бос уақыт, үтір арқылы</span></span><input id="c_slots" maxlength="120" data-ph-ru="сегодня 16:00, завтра 11:00, завтра 15:00" data-ph-kk="бүгін 16:00, ертең 11:00, ертең 15:00"></label>
-      <button class="btn btn-primary" type="submit"><span data-l="ru">Показать моего ассистента</span><span data-l="kk" lang="kk">Менің ассистентімді көрсету</span></button>
+      <div class="dm-custom-acts"><button class="btn btn-primary" type="submit"><span data-l="ru">Показать моего ассистента</span><span data-l="kk" lang="kk">Менің ассистентімді көрсету</span></button><button class="btn btn-ghost" type="button" id="c_close"><span data-l="ru">Закрыть</span><span data-l="kk" lang="kk">Жабу</span></button><button class="btn btn-ghost" type="button" id="c_del" hidden><span data-l="ru">Удалить мой бизнес</span><span data-l="kk" lang="kk">Бизнесімді өшіру</span></button></div>
     </form>
 
     <div class="dm-switch" role="group" aria-label="Экран" data-aria-kk="Экран">
       <button type="button" data-view="client" aria-pressed="true"><span data-l="ru">Клиент</span><span data-l="kk" lang="kk">Клиент</span><i class="dm-badge" data-badge="client" hidden></i></button>
       <button type="button" data-view="owner" aria-pressed="false"><span data-l="ru">Владелец</span><span data-l="kk" lang="kk">Бизнес иесі</span><i class="dm-badge" data-badge="owner" hidden></i></button>
     </div>
+
+    <noscript><p class="dm-noscript"><span data-l="ru">Демо работает с включённым JavaScript. Включите его или напишите нам в <a href="https://wa.me/77071138070">WhatsApp</a> — покажем ассистента вживую.</span><span data-l="kk" lang="kk">Демо JavaScript қосулы болғанда жұмыс істейді. Оны қосыңыз немесе бізге <a href="https://wa.me/77071138070">WhatsApp</a>-қа жазыңыз — ассистентті тікелей көрсетеміз.</span></p></noscript>
 
     <div class="dm-stage" id="stage" data-view="client">
       <section class="dm-panel dm-panel-client" aria-labelledby="cap-client">
@@ -91,11 +100,11 @@
           <div class="dm-head">
             <div class="dm-ava" id="ava" aria-hidden="true"></div>
             <div class="dm-who"><b id="bname"></b><small class="dm-state"><span class="dm-st-on" id="st-on"></span><span class="dm-st-typing" id="st-typing"></span></small></div>
-            <button class="dm-reset" id="reset" type="button"><span data-l="ru">Заново</span><span data-l="kk" lang="kk">Қайта бастау</span></button>
+            <button class="dm-reset" id="reset" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.8h3.8"/></svg><span class="dm-reset-t"><span data-l="ru">Заново</span><span data-l="kk" lang="kk">Қайта бастау</span></span></button>
           </div>
-          <div class="dm-log" id="log" role="log" aria-live="polite"></div>
+          <div class="dm-logwrap"><div class="dm-log" id="log" role="log" aria-live="polite" tabindex="0"></div><button class="dm-jump" id="jump" type="button" hidden><span aria-hidden="true">↓</span><span data-l="ru">Новое сообщение</span><span data-l="kk" lang="kk">Жаңа хабарлама</span></button></div>
           <div class="dm-chips" id="chips"></div>
-          <form class="dm-form" id="f"><input id="q" autocomplete="off" enterkeyhint="send"><button type="submit" id="send"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l16-7-6 15-2.5-6.5z"/></svg></button></form>
+          <form class="dm-form" id="f"><input id="q" autocomplete="off" enterkeyhint="send" maxlength="500"><button type="submit" id="send"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l16-7-6 15-2.5-6.5z"/></svg></button></form>
         </div>
       </section>
 
@@ -107,9 +116,9 @@
 
       <section class="dm-panel dm-panel-owner" aria-labelledby="cap-owner">
         <p class="dm-cap" id="cap-owner"><span data-l="ru">Так видит владелец</span><span data-l="kk" lang="kk">Бизнес иесі осылай көреді</span></p>
-        <div class="dm-phone dm-lock" id="owner">
+        <div class="dm-phone dm-lock" id="owner" role="group">
           <div class="dm-lock-top"><span class="dm-clock" id="clock"></span><span class="dm-date" id="day"></span></div>
-          <div class="dm-leads" id="leads" aria-live="polite"></div>
+          <div class="dm-leads" id="leads" aria-live="polite" tabindex="-1"></div>
         </div>
       </section>
     </div>
@@ -124,8 +133,8 @@
       <h2 id="owner-title"><span data-l="ru">Что получает владелец</span><span data-l="kk" lang="kk">Бизнес иесі не алады</span></h2>
     </div>
     <ul class="features">
-      <li class="feature"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><h3><span data-l="ru">Подтверждаете одной кнопкой</span><span data-l="kk" lang="kk">Бір батырмамен растайсыз</span></h3><p><span data-l="ru">Каждая заявка приходит в Telegram с кнопками «Принять» и «Отклонить». Клиент сразу получает ответ.</span><span data-l="kk" lang="kk">Әр өтінім Telegram-ға «Қабылдау» және «Бас тарту» батырмаларымен келеді. Клиент жауапты бірден алады.</span></p></li>
-      <li class="feature"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 16h.01M10 9.5a2 2 0 1 1 2.5 1.9c-.3.1-.5.4-.5.7V13"/></svg></span><h3><span data-l="ru">Сложные вопросы — вам</span><span data-l="kk" lang="kk">Күрделі сұрақ — сізге</span></h3><p><span data-l="ru">Если ответа нет в прайсе, например про парковку или скидки, ассистент не выдумывает, а пересылает вопрос вам.</span><span data-l="kk" lang="kk">Жауап прайста болмаса, мысалы тұрақ не жеңілдік туралы, ассистент ойдан шығармайды, сұрақты сізге жібереді.</span></p></li>
+      <li class="feature"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><h3><span data-l="ru">Подтверждаете одной кнопкой</span><span data-l="kk" lang="kk">Бір батырмамен растайсыз</span></h3><p><span data-l="ru">Каждая заявка приходит в Telegram с кнопками «Подтвердить» и «Отклонить». Клиент сразу получает ответ.</span><span data-l="kk" lang="kk">Әр өтінім Telegram-ға «Растау» және «Бас тарту» батырмаларымен келеді. Клиент жауапты бірден алады.</span></p></li>
+      <li class="feature"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 16h.01M10 9.5a2 2 0 1 1 2.5 1.9c-.3.1-.5.4-.5.7V13"/></svg></span><h3><span data-l="ru">Сложные вопросы — вам</span><span data-l="kk" lang="kk">Күрделі сұрақ — сізге</span></h3><p><span data-l="ru">Если ответа нет в прайсе, например про парковку или скидки, ассистент не придумывает ответ, а пересылает вопрос вам.</span><span data-l="kk" lang="kk">Жауап прайста болмаса, мысалы тұрақ не жеңілдік туралы, ассистент жауапты ойдан шығармай, сұрақты сізге жібереді.</span></p></li>
       <li class="feature"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg></span><h3><span data-l="ru">Закрываете время сообщением</span><span data-l="kk" lang="kk">Уақытты хабарламамен жабасыз</span></h3><p><span data-l="ru">Пишете боту «завтра с 15 до 17 занято», и это время больше не предлагается клиентам.</span><span data-l="kk" lang="kk">Ботқа «ертең 15-тен 17-ге дейін бос емеспін» деп жазасыз, бұл уақыт клиенттерге енді ұсынылмайды.</span></p></li>
     </ul>
   </div>
@@ -139,21 +148,28 @@
         <p><span data-l="ru">Вечером и в выходные клиенты пишут, не дожидаются ответа и записываются к тем, кто ответил быстрее.</span><span data-l="kk" lang="kk">Кешке және демалыс күндері клиенттер жазады, жауап күтпей, тезірек жауап бергенге жазылады.</span></p>
       </div>
       <div class="dm-fields">
-        <label for="k1"><span data-l="ru">Сообщений в нерабочее время за день</span><span data-l="kk" lang="kk">Жұмыстан тыс уақытта күніне келетін хабарлама</span></label>
-        <input id="k1" type="number" min="0" max="1000" inputmode="numeric" value="5">
-        <label for="k2"><span data-l="ru">Средний чек, ₸</span><span data-l="kk" lang="kk">Орташа чек, ₸</span></label>
-        <input id="k2" type="number" min="0" step="500" inputmode="numeric" value="8000">
-        <label for="k3"><span data-l="ru">Сколько из них уходят без ответа, %</span><span data-l="kk" lang="kk">Олардың қаншасы жауапсыз кетеді, %</span></label>
-        <input id="k3" type="number" min="0" max="100" inputmode="numeric" value="40">
+        <label for="k1"><span data-l="ru">Сколько сообщений приходит в нерабочее время за день</span><span data-l="kk" lang="kk">Жұмыстан тыс уақытта күніне неше хабарлама келеді</span></label>
+        <input id="k1" type="number" min="0" max="500" step="1" inputmode="numeric" value="9" aria-describedby="k1e">
+        <small class="dm-err" id="k1e" hidden><span data-l="ru">Число от 0 до 500</span><span data-l="kk" lang="kk">0-ден 500-ге дейінгі сан</span></small>
+        <label for="k2"><span data-l="ru">Сколько сообщений в среднем в одном обращении</span><span data-l="kk" lang="kk">Бір өтініште орта есеппен неше хабарлама болады</span></label>
+        <input id="k2" type="number" min="1" max="20" step="1" inputmode="numeric" value="3" aria-describedby="k2e">
+        <small class="dm-err" id="k2e" hidden><span data-l="ru">Число от 1 до 20</span><span data-l="kk" lang="kk">1-ден 20-ға дейінгі сан</span></small>
+        <label for="k3"><span data-l="ru">Сколько обращений остаётся без ответа и&nbsp;уходит,&nbsp;%</span><span data-l="kk" lang="kk">Өтініштердің қаншасы жауапсыз қалып, кетеді,&nbsp;%</span></label>
+        <input id="k3" type="number" min="0" max="100" step="1" inputmode="numeric" value="20" aria-describedby="k3e">
+        <small class="dm-err" id="k3e" hidden><span data-l="ru">Число от 0 до 100</span><span data-l="kk" lang="kk">0-ден 100-ге дейінгі сан</span></small>
+        <label for="k4"><span data-l="ru">Средний чек, ₸</span><span data-l="kk" lang="kk">Орташа чек, ₸</span></label>
+        <input id="k4" type="number" min="0" max="1000000" step="500" inputmode="numeric" value="8000" aria-describedby="k4e">
+        <small class="dm-err" id="k4e" hidden><span data-l="ru">Число от 0 до 1&nbsp;000&nbsp;000</span><span data-l="kk" lang="kk">0-ден 1&nbsp;000&nbsp;000-ға дейінгі сан</span></small>
       </div>
     </div>
-    <div class="dm-res" aria-live="polite">
+    <div class="dm-res">
       <span class="dm-res-k"><span data-l="ru">Вы теряете примерно</span><span data-l="kk" lang="kk">Шамамен жоғалтатыныңыз</span></span>
       <b class="dm-res-n" id="kres">0&nbsp;₸</b>
       <span class="dm-res-u"><span data-l="ru">в месяц</span><span data-l="kk" lang="kk">айына</span></span>
       <p class="dm-res-why" id="kres2"></p>
+      <p class="sr-only" id="klive" aria-live="polite" aria-atomic="true"></p>
       <div class="dm-res-plan">
-        <p><span data-l="ru">Kezek AI стоит от 15&nbsp;000&nbsp;₸ в месяц, первая неделя бесплатно.</span><span data-l="kk" lang="kk">Kezek AI айына 15&nbsp;000&nbsp;₸-ден басталады, алғашқы апта тегін.</span></p>
+        <p><span data-l="ru">Kezek AI стоит от 15&nbsp;000&nbsp;₸ в месяц. Для первых клиентов — бесплатная тестовая неделя.</span><span data-l="kk" lang="kk">Kezek AI айына 15&nbsp;000&nbsp;₸-ден басталады. Алғашқы клиенттерге — тегін сынақ аптасы.</span></p>
         <a class="btn btn-ghost" href="../#pricing"><span data-l="ru">Посмотреть тарифы</span><span data-l="kk" lang="kk">Тарифтерді көру</span></a>
       </div>
     </div>
@@ -164,7 +180,7 @@
   <div class="wrap cta-box">
     <div>
       <h2 id="cta-title"><span data-l="ru">Хотите такого ассистента для своего бизнеса?</span><span data-l="kk" lang="kk">Бизнесіңізге осындай ассистент керек пе?</span></h2>
-      <p><span data-l="ru">Напишите нам — покажем ассистента на ваших услугах и ценах. Подключение за 1–3 дня, первая неделя бесплатно.</span><span data-l="kk" lang="kk">Бізге жазыңыз — ассистентті сіздің қызметтеріңіз бен бағаларыңызбен көрсетеміз. 1–3 күнде қосамыз, алғашқы апта тегін.</span></p>
+      <p><span data-l="ru">Напишите нам — покажем ассистента на ваших услугах и ценах. Подключение за 1–3 дня, для первых клиентов — бесплатная тестовая неделя.</span><span data-l="kk" lang="kk">Бізге жазыңыз — ассистентті сіздің қызметтеріңіз бен бағаларыңызбен көрсетеміз. 1–3 күнде қосамыз, алғашқы клиенттерге — тегін сынақ аптасы.</span></p>
     </div>
     <div class="btn-row">
       <a class="btn btn-primary btn-lg magnet" href="https://wa.me/77071138070?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8E%20Kezek%20AI" data-href-kk="https://wa.me/77071138070?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20Kezek%20AI%20%D1%82%D0%B5%D0%B3%D1%96%D0%BD%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F%D1%81%D1%8B%D0%BD%20%D0%BA%D3%A9%D1%80%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 19.5l1.2-3.9A8 8 0 1 1 8.6 18.4z"/><path d="M9.2 8.6c.3 2.9 2.6 5.3 5.6 5.8l.9-1.4-1.8-.9-.8.8a4.6 4.6 0 0 1-2.4-2.4l.8-.8-.9-1.8z" fill="currentColor" stroke="none"/></svg><span data-l="ru">Написать в WhatsApp</span><span data-l="kk" lang="kk">WhatsApp-қа жазу</span></a>
@@ -208,7 +224,6 @@
 </footer>
 <script src="../assets/site.js"></script>
 <script src="../assets/vendor/gsap.min.js" defer></script>
-<script src="../assets/vendor/SplitText.min.js" defer></script>
 <script src="demo.js" defer></script>
 </body>
 </html>

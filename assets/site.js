@@ -7,6 +7,12 @@
     kk: { title: root.getAttribute("data-title-kk"), desc: root.getAttribute("data-desc-kk") }
   };
 
+  // кнопкам языка — понятные имена для экранных чтецов (на экране остаются RU / ҚАЗ)
+  var names = { ru: "RU — Русский", kk: "ҚАЗ — Қазақша" };
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", names[b.getAttribute("data-set-lang")] || b.textContent);
+  });
+
   function apply(lang) {
     if (lang !== "kk") lang = "ru";
     root.lang = lang;

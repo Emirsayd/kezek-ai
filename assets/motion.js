@@ -1,4 +1,4 @@
-/* Kezek AI — анимации сайта (GSAP 3 + ScrollTrigger + SplitText, локально в assets/vendor).
+/* Kezek AI — анимации сайта (GSAP 3 + ScrollTrigger, локально в assets/vendor).
    Принцип: одна главная сцена в первом экране, остальное — только там, где движение объясняет смысл.
    При prefers-reduced-motion: reduce ничего не двигается — страница показывает итоговые состояния. */
 (function () {
@@ -12,7 +12,6 @@
 
   if (!window.gsap || !window.ScrollTrigger) { root.classList.remove("motion"); initStatic(); return; }
   gsap.registerPlugin(ScrollTrigger);
-  if (window.SplitText) gsap.registerPlugin(SplitText);
 
   initStatic();
 
@@ -40,7 +39,9 @@
       paused: userPaused || offscreen,
       onComplete: function () { scene = buildScene(l === "ru" ? "kk" : "ru"); }
     });
-    tl.set(bubbles, { autoAlpha: 0, y: 14, scale: 0.94, transformOrigin: function (i, el) { return el.classList.contains("me") ? "100% 100%" : "0% 100%"; } })
+    // scale у календаря и кнопки сбрасываем: прошлый круг мог остановиться посреди «пульса» (смена языка)
+    tl.set([S.cal, S.nbOk], { scale: 1 })
+      .set(bubbles, { autoAlpha: 0, y: 14, scale: 0.94, transformOrigin: function (i, el) { return el.classList.contains("me") ? "100% 100%" : "0% 100%"; } })
       .set(S.typing, { autoAlpha: 0 })
       .set(S.typingSt, { autoAlpha: 0 }).set(S.online, { autoAlpha: 1 })
       .set(S.note, { autoAlpha: 0, x: -80, y: 24, scale: 0.82, rotation: -6, transformOrigin: "0% 50%" })
@@ -84,6 +85,8 @@
       // клиент получает подтверждение
       .addLabel("ok", "slot+=0.9")
       .to(S.ok, { autoAlpha: 1, y: 0, scale: 1, ease: "back.out(1.4)" }, "ok")
+      // «итоговый кадр»: всё показано — совпадает с тем, что видно без анимации
+      .addLabel("hold", "ok+=0.6")
       // пауза на чтение и уход (уход быстрее появления)
       .addLabel("out", "ok+=3.4")
       .to([S.ok, S.a, S.q, S.note], { autoAlpha: 0, y: -10, duration: 0.32, stagger: 0.04, ease: "power2.in" }, "out")
@@ -92,10 +95,14 @@
       .to(S.free, { autoAlpha: 1, duration: 0.2 }, "out+=0.2");
     return tl;
   }
-  function startScene(l) {
+  // fromHold: начать с итогового кадра (он уже на экране) — без мигания
+  function startScene(l, fromHold) {
     if (!stage) return;
     if (scene) scene.kill();
+    gsap.set([S.cal, S.nbOk], { scale: 1 });
     scene = buildScene(l || lang());
+    // на паузе (или за экраном) показываем итоговый кадр нового круга, а не застывший кадр старого
+    if (fromHold || userPaused || offscreen) scene.seek("hold");
     if (pauseBtn) pauseBtn.hidden = false;
   }
   function stopScene() {
@@ -106,26 +113,28 @@
     if (pauseBtn) pauseBtn.hidden = true;
   }
   function syncPlay() { if (scene) { (userPaused || offscreen) ? scene.pause() : scene.play(); } }
+  // имя кнопки = видимый текст («Пауза» / «Продолжить»), без aria-pressed, чтобы состояние не объявлялось дважды
   if (pauseBtn) pauseBtn.addEventListener("click", function () {
     userPaused = !userPaused;
-    pauseBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+    pauseBtn.classList.toggle("is-paused", userPaused);
     syncPlay();
   });
 
-  /* ───────── Заголовок: одно выразительное появление ───────── */
+  /* ───────── Появление сцены ─────────
+     Текст первого экрана появляется на CSS сразу (site.css, hero-in) и скриптов не ждёт.
+     Сцена скрыта, только пока стоит класс .motion (страховка в index.html снимает его через 1,2 с). */
   var introDone = false, introTl = null;
   function intro() {
     introDone = true;
-    var h1 = $("#hero-title");
-    var span = $$("[data-l]", h1).filter(function (s) { return s.offsetParent !== null; })[0] || h1;
-    var split = window.SplitText ? SplitText.create(span, { type: "lines", mask: "lines", linesClass: "h-line" }) : null;
-    introTl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: function () { if (split) split.revert(); } });
-    if (split) introTl.from(split.lines, { yPercent: 110, duration: 1.15, stagger: 0.09 }, 0.05);
-    else introTl.from(h1, { autoAlpha: 0, y: 24, duration: 0.9 }, 0.05);
-    introTl.from([".hero .lead", ".hero .btn-row", ".hero .facts"], { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.08 }, 0.45)
-      .from(".scene", { autoAlpha: 0, y: 36, duration: 1.1 }, 0.55)
-      .add(function () { startScene(); }, 0.9);
-    // начальные состояния уже выставлены — снимаем скрытие без мигания
+    if (!root.classList.contains("motion")) {
+      // скрипты пришли поздно: сцена уже видна в итоговом кадре — продолжаем с него, без повторного появления
+      startScene(null, true);
+      return;
+    }
+    introTl = gsap.timeline({ defaults: { ease: "expo.out" } })
+      .from(".scene", { autoAlpha: 0, y: 36, duration: 1.1 }, 0)
+      .add(function () { startScene(); }, 0.35);
+    // начальное состояние уже выставлено — снимаем скрытие без мигания
     root.classList.remove("motion");
   }
 
@@ -153,13 +162,22 @@
         onComplete: function () { gsap.to(sent, { autoAlpha: 1, y: 0, duration: 0.4, ease: "back.out(2)" }); } });
     }
     gsap.set(sent, { autoAlpha: 0 }); render();
-    moments.forEach(function (li, i) {
-      ScrollTrigger.create({
-        trigger: li, start: desktop ? "top 62%" : "top 78%", end: desktop ? "bottom 38%" : "bottom 30%",
-        onEnter: function () { go(i); }, onEnterBack: function () { go(i); },
-        onLeaveBack: function () { if (i === 0) go(-1); else go(i - 1); }
-      });
+    // Активный момент — последний, чей верх уже прошёл линию. Считаем заново при каждом событии,
+    // а не по порядку колбэков: при быстрой прокрутке вверх они приходят вперемешку.
+    var trig = [];
+    function sync() {
+      if (trig.length < moments.length) return;
+      var y = trig[0].scroll(), idx = -1;
+      trig.forEach(function (t, k) { if (y >= t.start) idx = k; });
+      go(idx);
+    }
+    moments.forEach(function (li) {
+      trig.push(ScrollTrigger.create({
+        trigger: li, start: desktop ? "top 62%" : "top 78%", end: "max",
+        onToggle: sync, onRefresh: sync
+      }));
     });
+    sync();
     return function () {
       gsap.killTweensOf(st); gsap.set([hand, sent], { clearProps: "all" });
       moments.forEach(function (li) { li.classList.remove("is-on"); });
@@ -185,7 +203,9 @@
     var off = [];
     $$(".magnet").forEach(function (el) {
       var xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3" }), yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3" });
-      function mv(e) { var r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.22); yTo((e.clientY - r.top - r.height / 2) * 0.3); }
+      // сдвиг ограничен, чтобы кнопка не наезжала на соседнюю (зазор в .btn-row — 12px)
+      var cx = gsap.utils.clamp(-6, 6), cy = gsap.utils.clamp(-5, 5);
+      function mv(e) { var r = el.getBoundingClientRect(); xTo(cx((e.clientX - r.left - r.width / 2) * 0.12)); yTo(cy((e.clientY - r.top - r.height / 2) * 0.25)); }
       function lv() { xTo(0); yTo(0); }
       el.addEventListener("pointermove", mv); el.addEventListener("pointerleave", lv);
       off.push(function () { el.removeEventListener("pointermove", mv); el.removeEventListener("pointerleave", lv); gsap.set(el, { clearProps: "transform" }); });
@@ -232,8 +252,18 @@
     var range = $("#msgs"); if (!range || range.dataset.ready) return; range.dataset.ready = "1";
     var out = $(".calc-n"), plans = $$(".plan[data-fee]");
     var names = $$(".r-plan"), sums = $$(".r-sum"), whyRu = $(".r-why-ru"), whyKk = $(".r-why-kk");
-    var shown = { v: 21000 };
-    function update() {
+    var shown = { v: 21000 }, live = $(".calc-live"), liveT = null;
+    // Чтецу экрана — только итоговая фраза, через 0,4 с после последнего движения ползунка
+    // (бегущее число в .r-sum в живую область не входит)
+    function announce(name, cost) {
+      if (!live) return;
+      clearTimeout(liveT);
+      liveT = setTimeout(function () {
+        live.textContent = lang() === "kk" ? "Ең тиімдісі: «" + name + "» — айына " + money(cost)
+          : "Выгоднее всего: «" + name + "» — " + money(cost) + " в месяц";
+      }, 400);
+    }
+    function update(e) {
       var n = +range.value, best = null;
       plans.forEach(function (p) {
         var fee = +p.dataset.fee, lim = +p.dataset.limit, over = Math.max(0, n - lim);
@@ -253,6 +283,7 @@
         whyRu.textContent = "Укладываетесь в лимит тарифа — до " + best.lim.toLocaleString("ru-RU").replace(/\s/g, "\u00a0") + " сообщений";
         whyKk.textContent = "Тариф лимитіне сыясыз — " + best.lim.toLocaleString("ru-RU").replace(/\s/g, "\u00a0") + " хабарламаға дейін";
       }
+      if (e) announce(name, best.cost);
       var draw = function () { sums.forEach(function (b) { b.textContent = money(shown.v); }); };
       if (motionOn && window.gsap) gsap.to(shown, { v: best.cost, duration: 0.5, ease: "power2.out", onUpdate: draw, overwrite: true });
       else { shown.v = best.cost; draw(); }
