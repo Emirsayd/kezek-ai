@@ -165,9 +165,9 @@
   /* ───────── состояние ───────── */
   var SKINS = { wa: "WhatsApp", ig: "Instagram", tg: "Telegram" };
   var key = "salon", skin = "wa", custom = null, calc = { k1: 5, k2: 8000, k3: 40 };
-  var state = newState();
   var view = "client", unseen = { client: 0, owner: 0 };
   var sample = null, busy = false, chatId = 1;
+  var state = newState();
 
   function newState() { return { id: ++chatId, msgs: [], leads: (state && state.leads) || [], flow: null, offer: null, lang: siteLang() }; }
   var B = function () { return BIZ[key]; };
@@ -235,7 +235,9 @@
         return { text: X.askTime(vSvc(f.svc, L), slotsList(L)), chips: "slots" };
       }
       if (f.step === "time") {
-        var ti = findSlot(t, b); f.slot = ti >= 0 ? ti : t;
+        var ti = findSlot(t, b);
+        if (ti < 0 && !/\d/.test(t)) return { text: X.askTime(vSvc(f.svc, L), slotsList(L)), chips: "slots" }; // не время — спрашиваем ещё раз
+        f.slot = ti >= 0 ? ti : t;
         if (f.rebook) { state.flow = null; return booked(f, L); }
         f.step = "name"; return { text: X.askName, chips: "names" };
       }
